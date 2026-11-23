@@ -36,6 +36,19 @@ module.exports = async (req, res) => {
     const cmds = [['SET', key, JSON.stringify(v), 'EX', 60 * 60 * 24 * 180]];
     if (!antigo) cmds.push(['LPUSH', P+'visitas', d.id], ['LTRIM', P+'visitas', 0, 999]);
     await pipeline(cmds);
+    // Aviso no celular (app ntfy) quando chega uma visita nova
+    const topico = process.env.NTFY_TOPICO;
+    if (!antigo && topico) {
+      const onde = [v.cidade, v.estado].filter(Boolean).join(', ') || v.pais || 'local desconhecido';
+      const origem = v.ref && v.ref !== 'link direto' ? v.ref : 'link sem nome';
+      try {
+        await fetch('https://ntfy.sh/' + encodeURIComponent(topico), {
+          method: 'POST',
+          headers: { Title: 'Nova visita no portfolio', Tags: 'eyes', Click: 'https://' + (h.host || 'marianaschneiderportfolio.vercel.app') + '/central' },
+          body: 'Origem: ' + origem + '\n' + onde + ' · ' + (v.aparelho || 'aparelho ?')
+        });
+      } catch (e) {}
+    }
     res.status(204).end();
   } catch (e) {
     res.status(500).send(String(e.message || e));

@@ -22,6 +22,7 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,158,91,.45)}100%{box-shadow:0 0 0 10px rgba(46,158,91,0)}}
 .btn{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
 .btn:hover{border-color:var(--ink)}
+.tabs{display:flex;gap:8px;margin-top:14px}.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
 .kpi b{display:block;font-size:32px;font-weight:400;line-height:1.1}
@@ -86,8 +87,9 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
 <div id="app" class="w" style="display:none">
   <header>
     <div>
-      <h1>Central do portfólio</h1>
-      <div class="sub">marianaschneiderportfolio.vercel.app · atualiza sozinha a cada 10 segundos</div>
+      <h1 id="titulo">Central do portfólio</h1>
+      <div class="sub"><span id="subsite">marianaschneiderportfolio.vercel.app</span> · atualiza sozinha a cada 10 segundos</div>
+      <div class="tabs"><button class="tab" data-site="portfolio">Portfólio</button><button class="tab" data-site="winona">Estudo Winona</button></div>
     </div>
     <div class="status"><span class="dot" id="dot"></span><span id="upd">conectando…</span>
       <button class="btn" id="notif">🔔 Ativar avisos</button><button class="btn" id="limpar">🧹 Limpar visitas</button><button class="btn" id="sair">Sair</button></div>
@@ -98,7 +100,7 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
     <div class="kpi"><b id="k-hoje">0</b><span>visitas hoje</span></div>
     <div class="kpi"><b id="k-total">0</b><span>visitas no total</span></div>
     <div class="kpi"><b id="k-tempo">–</b><span>tempo médio na página</span></div>
-    <div class="kpi"><b id="k-wa">0</b><span>cliques no WhatsApp</span></div>
+    <div class="kpi"><b id="k-wa">0</b><span id="k-wa-l">cliques no WhatsApp</span></div>
   </div>
 
   <div class="grid">
@@ -125,6 +127,8 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
 (function(){
   var senha=''; try{senha=localStorage.getItem('central-senha')||''}catch(e){}
   var conhecidas={}, primeira=true, dados=[], abertos={};
+  var site=new URLSearchParams(location.search).get('site')==='winona'?'winona':'portfolio';
+  var SITE_INFO={portfolio:{h:'Central do portfólio',sub:'marianaschneiderportfolio.vercel.app',kpi:'cliques no WhatsApp',re:/WhatsApp/},winona:{h:'Central · Estudo Winona',sub:'estudo do e-mail da Winona',kpi:'cliques em e-mail, LinkedIn ou portfólio',re:/Clicou:/}};
   var $=function(id){return document.getElementById(id)};
   var paises={BR:'Brasil',US:'EUA',PT:'Portugal',AR:'Argentina',UY:'Uruguai',PY:'Paraguai',CL:'Chile',ES:'Espanha',IT:'Itália',DE:'Alemanha',FR:'França',GB:'Reino Unido',CA:'Canadá',MX:'México',IE:'Irlanda',NL:'Holanda'};
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -144,7 +148,7 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
   $('limpar').onclick=function(){
     if(!confirm('Apagar todas as visitas registradas até agora? Isso não pode ser desfeito.'))return;
     $('upd').textContent='limpando…';
-    fetch('/api/visitas',{method:'DELETE',headers:{'x-senha':senha}}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
+    fetch('/api/visitas?site='+site,{method:'DELETE',headers:{'x-senha':senha}}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(r){
       if(!r.ok){ $('upd').textContent=r.j.erro||'Erro ao limpar'; return }
       conhecidas={}; primeira=true; carregar(true);
     }).catch(function(){ $('upd').textContent='Erro ao limpar, tente de novo' });
@@ -152,7 +156,7 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
 
   function carregar(manual){
     if(!senha){login();return}
-    fetch('/api/visitas',{headers:{'x-senha':senha},cache:'no-store'}).then(function(r){
+    fetch('/api/visitas?site='+site,{headers:{'x-senha':senha},cache:'no-store'}).then(function(r){
       return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j}})
     }).then(function(r){
       if(r.status==401){ $('err').textContent='Senha incorreta.'; login(); return }
@@ -169,9 +173,9 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
     var vivos=dados.filter(function(v){return aoVivo(v,agora)}).length;
     var dHoje=dados.filter(function(v){return new Date(v.inicio).toDateString()==hoje}).length;
     var comT=dados.filter(function(v){return v.tempo>0}); var med=comT.length?Math.round(comT.reduce(function(a,v){return a+v.tempo},0)/comT.length):0;
-    var wa=dados.filter(function(v){return /WhatsApp/.test(v.acoes||'')}).length;
+    var wa=dados.filter(function(v){return SITE_INFO[site].re.test(v.acoes||'')}).length;
     $('k-live').textContent=vivos; $('k-hoje').textContent=dHoje; $('k-total').textContent=dados.length; $('k-tempo').textContent=med?tempo(med):'–'; $('k-wa').textContent=wa;
-    document.title=(vivos?'('+vivos+' ao vivo) ':'')+'Central · Portfólio';
+    document.title=(vivos?'('+vivos+' ao vivo) ':'')+(site==='winona'?'Central · Winona':'Central · Portfólio');
 
     var refs={}; dados.forEach(function(v){refs[v.ref||'link direto']=1});
     var sel=$('fref'), atual=sel.value; sel.innerHTML='<option value="">Todas as origens</option>'+Object.keys(refs).sort().map(function(r){return '<option'+(r==atual?' selected':'')+'>'+esc(r)+'</option>'}).join('');
@@ -190,6 +194,10 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
       if(/popup/i.test(v.acoes||'')) tags+='<span class="tag hot">viu o recado Via Aroma</span>';
       if(/WhatsApp/.test(v.acoes||'')) tags+='<span class="tag wa">clicou no WhatsApp</span>';
       if(/Currículo/.test(v.secoes||'')) tags+='<span class="tag">chegou ao currículo</span>';
+      if(/Clicou: Email me/.test(v.acoes||'')) tags+='<span class="tag wa">clicou em Email me</span>';
+      if(/Clicou: LinkedIn/.test(v.acoes||'')) tags+='<span class="tag wa">abriu o LinkedIn</span>';
+      if(/Viu mobile|Rolou dentro do celular/.test(v.acoes||'')) tags+='<span class="tag">viu a versão mobile</span>';
+      if(/About me/.test(v.secoes||'')) tags+='<span class="tag">chegou ao About me</span>';
       return '<div class="visit'+(abertos[v.id]?' open':'')+(novIds[v.id]?' new':'')+'" data-id="'+esc(v.id)+'">'+
         '<div class="when"><b>'+hora(v.inicio)+'</b>'+dia(v.inicio)+'</div>'+
         '<div class="who"><div class="loc">'+esc(local(v))+'</div>'+
@@ -218,12 +226,18 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
   var ctx; function bip(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.2,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);o.start();o.stop(ctx.currentTime+.5)}catch(e){}}
   function avisar(v){
     var t=$('toast'); t.innerHTML='<b>👀 Nova visita · '+esc(v.ref||'link direto')+'</b>'+esc(local(v))+' · '+esc(v.aparelho||''); t.classList.add('on'); setTimeout(function(){t.classList.remove('on')},7000); bip();
-    try{ if('Notification' in window && Notification.permission=='granted') new Notification('Nova visita no portfólio',{body:(v.ref||'link direto')+' · '+local(v)}) }catch(e){}
+    try{ if('Notification' in window && Notification.permission=='granted') new Notification(site==='winona'?'Nova visita no estudo Winona':'Nova visita no portfólio',{body:(v.ref||'link direto')+' · '+local(v)}) }catch(e){}
   }
   $('notif').onclick=function(){ bip(); if('Notification' in window) Notification.requestPermission().then(function(p){ $('notif').textContent=p=='granted'?'🔔 Avisos ativos':'🔕 Avisos bloqueados' }) };
   if('Notification' in window && Notification.permission=='granted') $('notif').textContent='🔔 Avisos ativos';
 
-  carregar(); setInterval(carregar,10000);
+  function trocar(s){site=s;conhecidas={};primeira=true;dados=[];abertos={};$('fref').value='';
+    var i=SITE_INFO[s];$('titulo').textContent=i.h;$('subsite').textContent=i.sub;$('k-wa-l').textContent=i.kpi;
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.site===s)});
+    try{history.replaceState(null,'',s==='winona'?'?site=winona':location.pathname)}catch(e){}
+    $('list').innerHTML='<div class="empty">carregando…</div>';carregar(true)}
+  document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){trocar(b.dataset.site)}});
+  trocar(site); setInterval(carregar,10000);
 })();
 </script>
 </body>
