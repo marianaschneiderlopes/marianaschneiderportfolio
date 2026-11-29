@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case · Mariana Schneider Lopes</title>
+<meta name="description" content="Case study by Mariana Schneider Lopes, Senior Graphic Designer.">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+  (function(id){ if(!id) return;
+    try{ if(new URLSearchParams(location.search).get('eu')==='1'||localStorage.getItem('ms-eu')) return; }catch(e){}
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);
+  })("zb25opae9g");
+</script>
+</head>
+<body>
+<header class="nav"><div class="w">
+  <a class="brand" href="/">Mariana Schneider Lopes <span>· Senior Graphic Designer</span></a>
+  <nav><a href="/#work">Selected work</a><a href="/#services">Services</a><a href="/#about">About</a><a class="srch" href="/search" aria-label="Search the work"><i aria-hidden="true"></i>Search</a><a class="btn" href="#contact">Contact</a></nav>
+</div></header>
+
+<main class="w" id="page"></main>
+
+<footer id="contact"><div class="w">
+  <h2><a href="mailto:marianaschneiderlopes@gmail.com?subject=Senior%20Graphic%20Designer">Got a brief? <span class="serif">Send it my way.</span></a></h2>
+  <div class="fc">
+    <div><b>Email</b><a href="mailto:marianaschneiderlopes@gmail.com?subject=Senior%20Graphic%20Designer">marianaschneiderlopes@gmail.com</a></div>
+    <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/marianaschneiderlopes" target="_blank" rel="noopener">linkedin.com/in/marianaschneiderlopes</a></div>
+    <div><b>WhatsApp</b><a href="https://wa.me/5554996005601?text=Hi%20Mariana!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.">+55 54 99600-5601</a><br><span style="color:#8d8a85">Open to remote work or on-site roles with relocation</span></div>
+  </div>
+  <div class="copy">© 2026 Mariana Schneider Lopes. Brand assets shown belong to their owners; some campaigns are concept work created for portfolio purposes.</div>
+</div></footer>
+
+<script src="/assets/work.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var id = q.get('id') || location.pathname.split('/').filter(Boolean).pop().replace(/\.html$/, '');
+  var w = findWork(id);
+  if (!w) { location.replace('/#work'); return; }
+  if (w.id !== id && location.pathname.indexOf('/cases/') === 0) history.replaceState(null, '', '/cases/' + w.id + location.search + location.hash);
+
+  /* which service the visitor came from: ?from=email, else the case's main service */
+  var from = SERVICES[q.get('from')] && w.svc.indexOf(q.get('from')) > -1 ? q.get('from') : w.svc[0];
+  /* "next case" cycles inside that service */
+  var list = workIn(from), k = list.indexOf(w), nx = list[(k + 1) % list.length];
+  document.title = w.title + ' · Mariana Schneider Lopes';
+  /* a real description per case for search results and link previews */
+  (function(){ var d = (w.context + ' ' + ((SHORT[w.id] || [])[1] || '')).replace(/<[^>]+>/g, '').trim().slice(0, 158);
+    document.querySelector('meta[name="description"]').setAttribute('content', d); })();
+
+  /* TOP: just enough to understand the case, then the work */
+  var S3 = SHORT[w.id] || w.summary.slice(0, 3).map(function(x){ return x[1]; });
+  var h = (w.hero ? '<figure class="chero"><img src="' + w.hero + '" alt="' + w.title.replace(/"/g, '') + ' · overview" fetchpriority="high" decoding="async" data-z="' + w.hero + '"></figure>' : '') +
+    '<header class="chead">' +
+    '<p class="crumb"><a href="/' + from + '">' + SERVICES[from].name + '</a></p>' +
+    '<h1 class="ph1">' + w.title + '</h1>' +
+    '<p class="lead">' + w.context + '</p>' +
+    '<div class="chips"><span class="kind">' + w.client + ' · ' + (w.kind === 'concept' ? 'Independent concept' : 'Client work') + '</span>' +
+      (w.chips ? w.chips.map(function(c){ return c[1] ? '<a href="/' + c[1] + '">' + c[0] + '</a>' : '<span>' + c[0] + '</span>'; }).join('')
+        : w.svc.map(function(s){ return '<a href="/' + s + '">' + SERVICES[s].short + '</a>'; }).join('')) +
+      (w.pt ? '<span>Copy in Portuguese</span>' : '') +
+      (w.pdf ? '<a href="' + FILES + w.pdf[0] + '" target="_blank" rel="noopener">Full PDF ↗</a>' : '') + '</div>' +
+    '<div class="sum3">' + ['Brief', 'What I did', 'Result'].map(function(l, i){ return S3[i] ? '<div><b>' + l + '</b><p>' + S3[i] + '</p></div>' : ''; }).join('') + '</div>' +
+    (w.metrics ? '<div class="metrics sm">' + w.metrics.map(function(m){ return '<div><strong>' + m[0] + '</strong><span>' + m[1] + '</span></div>'; }).join('') + '</div>' : '') +
+    '</header>';
+
+  var used = {};
+  h += '<div class="gal' + (w.compact === 0 ? '' : ' compact') + '">' + w.sections.map(function(sec){
+    var anchor = sec.svc && !used[sec.svc] ? sec.svc : null; if (anchor) used[anchor] = 1;
+    return sectionHTML(sec, anchor);
+  }).join('') + '</div>';
+
+  /* END: the long version, for whoever wants to read more */
+  h += '<section class="story"><h2>The full <span class="serif">story.</span></h2>' +
+    '<div class="sum" style="--n:' + w.summary.length + '">' + w.summary.map(function(x){ return '<div><b>' + x[0] + '</b><p>' + x[1] + '</p></div>'; }).join('') + '</div>' +
+    (w.metricsNote ? '<p class="mnote">' + w.metricsNote + '</p>' : '') +
+    (w.read ? '<p class="read"><small>How I read the brief</small>' + w.read + '</p>' : '') +
+    ((w.ai || w.pt) ? '<div class="notes">' + (w.ai ? '<div class="ainote"><div>' + w.ai + '</div></div>' : '') +
+      (w.pt ? '<p class="ptnote">Created for a Brazilian brand, so the copy inside the pieces is in Portuguese. The case is explained here in English.</p>' : '') + '</div>' : '') +
+    '<div class="chips">' + w.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' +
+    (w.pdf ? '<a class="pdf" href="' + FILES + w.pdf[0] + '" target="_blank" rel="noopener">View the full PDF <em>' + w.pdf[1] + '</em></a>' : '') +
+    '</section>';
+
+  /* MORE WORK: the rest of this service first (starting after this case), then other services */
+  var k2 = list.indexOf(w);
+  var same = list.slice(k2 + 1).concat(list.slice(0, k2));
+  var others = FEATURED.concat(WORK.map(function(x){ return x.id; })).map(findWork)
+    .filter(function(x, i, a){ return x !== w && same.indexOf(x) < 0 && a.indexOf(x) === i; });
+  var picks = same.concat(others);
+  h += '<section class="morework"><div class="mw-head"><h2>More <span class="serif">work.</span></h2>' +
+    '<a href="/' + from + '">All ' + SERVICES[from].name + ' work →</a></div>' +
+    '<div class="scr mw"><div class="mwrow">' + picks.map(function(x, i){
+      return '<a class="mwc" href="' + caseUrl(x, same.indexOf(x) > -1 ? from : null) + '"><div class="im"><img loading="lazy" src="' + x.cover + '" alt=""></div>' +
+        '<div class="tx"><div><b>' + x.title + '</b><small>' + x.svc.map(function(s){ return SERVICES[s].short; }).join(' + ') + ' · ' + x.client + '</small></div><i>' + String(i + 1).padStart(2, '0') + '</i></div></a>';
+    }).join('') + '</div><button class="ar l off" aria-label="Previous">←</button><button class="ar r" aria-label="Next">→</button></div></section>';
+
+  var page = document.getElementById('page');
+  page.innerHTML = h;
+  wireScrollers(page); wireLightbox(page); wireReveal(); alignPairs(page);
+  /* /cases/x#email: load the images above the section first, then jump, so the layout doesn't shift */
+  var t = location.hash && document.getElementById(location.hash.slice(1));
+  if (t) {
+    var jump = function(){ window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 84, behavior: 'instant' }); };
+    var above = [].slice.call(page.querySelectorAll('img')).filter(function(im){ return t.compareDocumentPosition(im) & Node.DOCUMENT_POSITION_PRECEDING; });
+    above.forEach(function(im){ im.loading = 'eager'; });
+    jump();
+    Promise.all(above.map(function(im){ return im.decode ? im.decode().catch(function(){}) : 0; })).then(function(){ requestAnimationFrame(jump); });
+  }
+  try { if (!sessionStorage.getItem('ms-ref')) sessionStorage.setItem('ms-ref', 'case ' + w.id); } catch(e){}
+  ev('Abriu ' + w.title);
+})();
+</script>
+</body>
+</html>

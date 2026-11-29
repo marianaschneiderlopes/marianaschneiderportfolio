@@ -2,9 +2,15 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
-    { "source": "/central", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+    { "source": "/central", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/fonts/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" } ] }
   ],
+  "functions": {
+    "api/page.js": { "includeFiles": "{case.html,service.html,assets/work.js,img/share/**}" }
+  },
   "rewrites": [
-    { "source": "/:slug((?!api$|central$|more-work$|index$|img$|files$)[a-zA-Z0-9-]+)", "destination": "/" }
+    { "source": "/cases/:id", "destination": "/api/page?type=case&id=:id" },
+    { "source": "/:svc(ads|social|email|ecommerce|ai|brand|print)", "destination": "/api/page?type=svc&svc=:svc" },
+    { "source": "/:slug((?!api$|central$|more-work$|index$|img$|files$|fonts$|assets$|case$|cases$|service$|search$|ads$|social$|email$|ecommerce$|ai$|brand$|print$)[a-zA-Z0-9-]+)", "destination": "/" }
   ]
 }

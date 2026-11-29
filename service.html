@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Mariana Schneider Lopes</title>
+<meta name="description" content="Selected work by Mariana Schneider Lopes, Senior Graphic Designer.">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+  (function(id){ if(!id) return;
+    try{ if(new URLSearchParams(location.search).get('eu')==='1'||localStorage.getItem('ms-eu')) return; }catch(e){}
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);
+  })("zb25opae9g");
+</script>
+</head>
+<body>
+<header class="nav"><div class="w">
+  <a class="brand" href="/">Mariana Schneider Lopes <span>· Senior Graphic Designer</span></a>
+  <nav><a href="/#work">Selected work</a><a href="/#services" class="on">Services</a><a href="/#about">About</a><a class="srch" href="/search" aria-label="Search the work"><i aria-hidden="true"></i>Search</a><a class="btn" href="#contact">Contact</a></nav>
+</div></header>
+
+<main class="w" id="page">
+  <p class="crumb"><a href="/#services">All services</a></p>
+  <h1 class="ph1" id="title"></h1>
+  <p class="lead" id="line"></p>
+  <div id="groups"></div>
+  <section class="others">
+    <h2>Other <span class="serif">services.</span></h2>
+    <div class="doors" id="doors"></div>
+  </section>
+</main>
+
+<footer id="contact"><div class="w">
+  <h2><a href="mailto:marianaschneiderlopes@gmail.com?subject=Senior%20Graphic%20Designer">Got a brief? <span class="serif">Send it my way.</span></a></h2>
+  <div class="fc">
+    <div><b>Email</b><a href="mailto:marianaschneiderlopes@gmail.com?subject=Senior%20Graphic%20Designer">marianaschneiderlopes@gmail.com</a></div>
+    <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/marianaschneiderlopes" target="_blank" rel="noopener">linkedin.com/in/marianaschneiderlopes</a></div>
+    <div><b>WhatsApp</b><a href="https://wa.me/5554996005601?text=Hi%20Mariana!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk.">+55 54 99600-5601</a><br><span style="color:#8d8a85">Open to remote work or on-site roles with relocation</span></div>
+  </div>
+  <div class="copy">© 2026 Mariana Schneider Lopes. Brand assets shown belong to their owners; some campaigns are concept work created for portfolio purposes.</div>
+</div></footer>
+
+<script src="/assets/work.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+(function(){
+  var s = new URLSearchParams(location.search).get('s') || location.pathname.replace(/^\/|\/$|\.html$/g, '');
+  if (!SERVICES[s]) { location.replace('/#services'); return; }
+  var S = SERVICES[s];
+  document.title = S.name + ' · Mariana Schneider Lopes';
+  document.getElementById('title').innerHTML = S.name.replace(/ ?& ?/, ' <span class="serif">&amp;</span> ').replace(/^(\S+)$/, '$1') ;
+  document.getElementById('line').textContent = S.line;
+
+  /* most recent first (WORK is sorted by date in work.js) */
+  var all = workIn(s);
+  var hasMain = all.some(function(w){ return w.svc.length === 1; });
+  var hasMore = all.some(function(w){ return w.svc.length > 1; });
+  var sectors = Object.keys(SECTORS).filter(function(k){ return all.some(function(w){ return SECTOR_OF[w.id] === k; }); });
+
+  var h = '<div class="flt" id="flt">' + ((hasMain && hasMore) || sectors.length > 1 ? '<b class="flh">Filters</b>' : '');
+  if (hasMain && hasMore) h += '<div class="fl" data-k="type"><span>Scope</span><button class="on" data-v="all">All</button><button data-v="only">Only ' + S.short.toLowerCase() + '</button><button data-v="more">' + S.short + ' + more</button></div>';
+  if (sectors.length > 1) h += '<div class="fl" data-k="sector"><span>Industry</span><button class="on" data-v="all">All</button>' + sectors.map(function(k){ return '<button data-v="' + k + '">' + SECTORS[k] + '</button>'; }).join('') + '</div>';
+  h += '</div>';
+  h += '<section class="grp"><h2 id="count"></h2><div class="grid" id="cards">' + all.map(function(w){
+    return cardHTML(w, s).replace('<a class="c rv"', '<a class="c rv" data-type="' + (w.svc.length > 1 ? 'more' : 'only') + '" data-sector="' + SECTOR_OF[w.id] + '"');
+  }).join('') + '</div><p class="soon" id="none" hidden>Nothing here with these filters yet. <a href="#" id="reset">Show all</a></p>';
+  h += '</section>';
+  document.getElementById('groups').innerHTML = h;
+
+  var F = { type: 'all', sector: 'all' };
+  function apply(){
+    var n = 0;
+    document.querySelectorAll('#cards .c').forEach(function(c){
+      var ok = (F.type === 'all' || c.dataset.type === F.type) && (F.sector === 'all' || c.dataset.sector === F.sector);
+      c.hidden = !ok; if (ok) { n++; c.classList.add('in'); }
+    });
+    document.getElementById('count').innerHTML = (n === all.length ? 'All projects' : 'Showing') + '<span>' + n + '</span>';
+    document.getElementById('none').hidden = n > 0;
+  }
+  document.getElementById('flt').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var row = b.parentNode; F[row.dataset.k] = b.dataset.v;
+    row.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    apply(); ev('Filtro ' + row.dataset.k + ' ' + b.textContent);
+  });
+  document.getElementById('reset').onclick = function(e){ e.preventDefault(); F = { type: 'all', sector: 'all' };
+    document.querySelectorAll('#flt .fl').forEach(function(r){ r.querySelectorAll('button').forEach(function(x, i){ x.classList.toggle('on', i === 0); }); }); apply(); };
+  apply();
+  document.getElementById('doors').innerHTML = doorsHTML(s);
+  try { if (!sessionStorage.getItem('ms-ref')) sessionStorage.setItem('ms-ref', s); } catch(e){}
+  wireReveal();
+  ev('Serviço ' + S.name);
+})();
+</script>
+</body>
+</html>

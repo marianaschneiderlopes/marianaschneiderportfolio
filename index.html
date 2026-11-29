@@ -4,13 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mariana Schneider Lopes · Senior Graphic Designer</title>
-<meta name="description" content="Senior Graphic Designer for DTC brands: ads, email, campaign assets and e-commerce. Static and motion ads for Meta, A/B creative variations, lifestyle and product graphics, AI-assisted production.">
+<meta name="description" content="Senior Graphic Designer: campaigns, email, ads, Amazon, e-commerce, brand identity and editorial design. Static and motion ads for Meta, A/B creative variations, lifestyle and product graphics, AI-assisted production.">
 <meta property="og:title" content="Mariana Schneider Lopes · Senior Graphic Designer">
-<meta property="og:description" content="Ads, email, campaign assets and e-commerce creative for DTC brands.">
-<meta property="og:image" content="img/pf/hood-sip-t.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<meta property="og:description" content="Campaigns, email, ads, Amazon, e-commerce, brand identity and editorial design.">
+<meta property="og:image" content="https://marianaschneiderportfolio.vercel.app/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Close-up portrait of Mariana Schneider Lopes">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/archivo-latin.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-italic-latin.woff2) format("woff2")}
 :root{--bg:#F4F1EC;--ink:#151515;--mute:#6B6660;--line:#DDD7CE;--card:#FFFFFF;--acc:#A9A39A;--acc2:#E6E1D9}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -19,6 +26,17 @@ img{display:block;max-width:100%}
 a{color:inherit}
 .w{max-width:1240px;margin:0 auto;padding:0 32px}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}/* read by screen readers and search engines, not shown */
+/* search: nav link + box above the service doors */
+nav a.srch{display:inline-flex;align-items:center;gap:7px}
+.srch i{width:15px;height:15px;border:2px solid currentColor;border-radius:50%;position:relative;flex:none}
+.srch i::after{content:"";position:absolute;width:7px;height:2px;background:currentColor;right:-6px;bottom:-3px;transform:rotate(45deg);border-radius:2px}
+.hsearch{position:relative;max-width:640px;margin:0 0 22px}
+.hsearch input{width:100%;font:inherit;font-size:17px;padding:14px 120px 14px 48px;border:1.5px solid var(--line);border-radius:60px;background:#fff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.hsearch input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(21,21,21,.08)}
+.hsearch::before{content:"";position:absolute;left:20px;top:50%;width:14px;height:14px;margin-top:-9px;border:2px solid var(--mute);border-radius:50%;pointer-events:none}
+.hsearch::after{content:"";position:absolute;left:32px;top:50%;width:6px;height:2px;margin-top:5px;background:var(--mute);transform:rotate(45deg);pointer-events:none}
+.hsearch button{position:absolute;right:6px;top:6px;bottom:6px;border:0;border-radius:40px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:600;padding:0 20px;cursor:pointer}
 /* nav */
 header.nav{position:sticky;top:0;z-index:40;background:rgba(244,241,236,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.nav.s{border-color:var(--line)}
@@ -104,8 +122,8 @@ section{padding:96px 0}
 .grid .c{cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column}
 .grid .c.hide{display:none}
 .cov{aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:#E6E1D9}
-.cov img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.c:hover .cov img,.c.live .cov img{filter:none;transform:scale(1.035)}
+.cov img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.c:hover .cov img,.c.live .cov img{transform:scale(1.04)}
 .grid .c{height:100%}
 .cb{padding:18px 0 0;flex:1;display:flex;flex-direction:column}
 .cb small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -126,6 +144,10 @@ section{padding:96px 0}
 .chips{margin-top:26px}
 .chips .l{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:18px 0 8px}
 .chips span{display:inline-block;font-size:14px;background:#fff;border-radius:20px;padding:6px 13px;margin:0 6px 6px 0}
+.tools{margin:20px 0 0;font-size:13px;line-height:1.65;color:#5a5650}
+.tools div{display:grid;grid-template-columns:52px 1fr;gap:10px;margin-top:8px}
+.tools dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.tools dd{margin:0}
 .facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
 .facts div{background:#fff;border-radius:16px;padding:18px 20px}
 .facts b{display:block;font-size:22px;letter-spacing:-.02em}
@@ -235,7 +257,8 @@ footer h2 a:hover .serif{color:var(--acc)}
  .pil{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 18px}.cb h3{font-size:19px}.cb p{display:none}
  .cao{grid-template-columns:1fr;padding:26px 24px}.brief{grid-template-columns:1fr;margin:24px 24px 0}.brief div+div{border-left:0;border-top:1px solid var(--line)}.mh{padding:44px 24px 4px}.gal{padding:24px 24px 44px}.ainote{margin:0 24px 8px}
  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.fc{grid-template-columns:1fr}.mp{margin:0;border-radius:0;min-height:100%}
- nav a:not(.btn){display:none}
+ nav a:not(.btn):not(.srch){display:none}
+ nav a.srch{font-size:0;gap:0;padding:8px;margin-left:10px;color:var(--ink)}
 }
 @media (max-width:560px){.brand span{display:none}.intro{padding-top:34px;padding-bottom:30px}.w{padding:0 20px}section{padding:70px 0}.pil{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.phone{width:260px;height:530px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -255,11 +278,124 @@ footer h2 a:hover .serif{color:var(--acc)}
 /* more-work card */
 .grid .c.more{text-decoration:none;color:inherit}
 .c.more .cov{position:relative}
-.c.more .cov img{filter:grayscale(1) blur(2px);transform:scale(1.06)}
+.c.more .cov img{filter:blur(2px);transform:scale(1.06);transition:filter .5s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .c.more:hover .cov img,.c.more.live .cov img{filter:blur(1px);transform:scale(1.1)}
 .mtx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(21,21,21,.38);color:#fff;text-align:center;padding:20px}
 .mtx b{font-size:clamp(30px,3vw,42px);letter-spacing:-.03em;line-height:1}
 .mtx i{font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+/* proposal: section heads read left to right: title | thin line | text */
+.sh{justify-content:flex-start;align-items:center;gap:0;flex-wrap:nowrap}
+.sh h2{flex:0 0 auto}
+.sh p{max-width:440px;margin-left:32px;padding-left:32px;border-left:1px solid var(--acc);line-height:1.5}
+@media (max-width:760px){.sh{flex-wrap:wrap;gap:14px}.sh p{margin-left:0;padding-left:14px;max-width:none}}
+/* proposal: compact first screen so the work shows up right away */
+/* photo as tall as the screen allows, always leaving a slice of the reel visible; never taller than the photo itself (1736×500) */
+.band.top{height:clamp(300px,calc(100vh - 430px),28.8vw);height:clamp(300px,calc(100svh - 430px),28.8vw)}
+.band.top img{object-position:center 12%}
+.band.top::after{z-index:1}
+.bandtxt{z-index:3}
+.band.top::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,10,.4),rgba(15,12,10,0) 30%);pointer-events:none}
+.bandtxt{position:absolute;left:0;right:0;bottom:14px;z-index:2;display:flex;justify-content:space-between;align-items:baseline;gap:20px;color:#fff;opacity:0;animation:eyeIn .9s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.bandtxt p{font-size:clamp(20px,2vw,28px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.bandtxt small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;white-space:nowrap}
+.intro.hero2{padding-top:18px;padding-bottom:0}
+.bandtxt{justify-content:flex-end}
+.hero2 .eyetop{font-size:clamp(20px,2vw,28px);line-height:1.1;letter-spacing:-.03em;font-weight:700;margin-bottom:14px}
+.hero2 .eyetop .serif{font-size:1.1em;letter-spacing:-.01em}
+.hero2 .k{margin:16px 0 0}
+.hero2 h1{font-size:clamp(34px,4.1vw,60px);line-height:1.02}
+.hero2 .row{margin-top:0;grid-template-columns:minmax(0,1fr) minmax(260px,390px);gap:40px;align-items:end}
+.hero2 .lead{font-size:clamp(16px,1.25vw,18px);line-height:1.5}
+.hero2 .lead b{font-weight:600}
+.hero2 .ctas{justify-content:flex-start;margin-top:16px}
+.hero2 .pill{padding:12px 22px}
+.hero2+.reel{padding-top:20px}
+.reel+.facts-top{margin-top:30px}
+/* hero v3: few elements, lots of air (photo, small label, headline, one line + buttons) */
+.band.top::after{display:none}
+.intro.hero3{padding-top:clamp(44px,4.2vw,72px);padding-bottom:clamp(64px,8vw,120px)}
+/* photo + message fit the first screen together; the reel comes after a scroll */
+/* tall enough to show both eyes whole */
+.band.top{height:clamp(260px,23vw,28.8vw)}
+.band.top img{object-position:center 20%}
+.hero3 .eyetop{font-size:15px;font-weight:600;letter-spacing:-.005em;color:var(--mute);margin-bottom:22px}
+.hero3 .eyetop .serif{font-size:1.15em;color:var(--ink)}
+.hero3 .rot{display:inline-block;position:relative;vertical-align:baseline}
+.hero3 .rot>span{position:absolute;left:0;top:0}
+.hero3 .rot>span.on{position:relative}
+.hero3 h1{font-size:clamp(38px,4.6vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:700}
+.hero3 .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:clamp(28px,3vw,44px)}
+.hero3 p.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.45;max-width:40ch;color:var(--ink)}
+.hero3 .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero3 .pill{padding:11px 20px;font-size:14px}
+.hero3+.reel{padding-top:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
+.reel+.facts-top{margin-top:clamp(48px,6vw,88px)}
+@media (max-width:760px){.hero3 .row{flex-direction:column;align-items:flex-start;gap:22px}.intro.hero3{padding-top:44px!important;padding-bottom:56px}}
+/* calmer first screen: headline leads, everything else steps back */
+.intro.hero2{padding-top:30px}
+.hero2 .eyetop{font-size:clamp(18px,1.6vw,23px);margin-bottom:26px}
+.hero2 h1{font-size:clamp(32px,3.5vw,52px);line-height:1.04}
+.hero2 .k{font-size:11.5px;letter-spacing:.16em;margin-top:14px}
+.hero2 .row{grid-template-columns:minmax(0,1fr) minmax(260px,400px);gap:64px}
+.hero2 .lead{font-size:15px;line-height:1.6;color:#55514b}
+.hero2 .lead b{font-weight:600;color:var(--ink)}
+.hero2 .ctas{margin-top:18px;gap:10px}
+.hero2 .pill{padding:10px 18px;font-size:14px}
+@media (max-width:1100px){.hero2 .row{grid-template-columns:1fr;gap:16px}}
+@media (max-width:560px){.band.top{height:210px}.band.top img{object-position:center 32%}.bandtxt small{display:none}.intro.hero2{padding-top:22px!important}.hero2 .k{margin:12px 0 0!important;line-height:1.6}.hero2 .eyetop{margin-bottom:10px}.hero2 .row{margin-top:0!important;gap:14px!important}.hero2+.reel{padding-top:24px}}
+/* proposal: rotating word in the headline */
+.rot{display:inline-grid;vertical-align:top}
+.rot>span{grid-area:1/1;opacity:0;transform:translateY(.35em);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);white-space:nowrap}
+.rot>span.on{opacity:1;transform:none}
+.rot>span.out{opacity:0;transform:translateY(-.35em)}
+/* proposal: numbers */
+.facts-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+.facts-top>*{display:block;text-decoration:none;background:#fff;border-radius:16px;padding:18px 20px;transition:transform .25s,box-shadow .25s}
+.facts-top a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(21,21,21,.08)}
+.facts-top b{display:block;font-size:clamp(26px,2.8vw,40px);line-height:1;letter-spacing:-.04em}
+.facts-top .cnt{font-style:normal;font-variant-numeric:tabular-nums}
+.facts-top>*>span{display:block;margin-top:8px;font-size:14px;color:var(--mute);line-height:1.35}
+.facts-top b>span[aria-hidden]{display:inline;margin:0;font-size:inherit;color:inherit;line-height:inherit}
+.avail{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-top:16px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#3aa35a;box-shadow:0 0 0 4px rgba(58,163,90,.15);flex:0 0 auto}
+/* proposal: visual reel */
+.reel{overflow:hidden;padding:46px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.reel .t{display:flex;width:max-content;animation:reel 48s linear infinite}
+.reel:hover .t{animation-play-state:paused}
+.reel .set{display:flex;gap:14px;padding-right:14px}
+.reel a{position:relative;flex:0 0 auto;height:clamp(220px,24vw,320px);border-radius:14px;overflow:hidden;background:var(--acc2)}
+.reel img{height:100%;width:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.reel a:hover img{transform:scale(1.04)}
+.reel a em{position:absolute;left:10px;bottom:10px;font-style:normal;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.94);border-radius:20px;padding:6px 11px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.reel a:hover em,.reel a:focus-visible em{opacity:1;transform:none}
+@keyframes reel{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.reel{overflow-x:auto}.reel .t{animation:none}.rot>span{transition:none}}
+@media (max-width:980px){.facts-top{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.facts-top{margin-top:30px}}
+@media (max-width:560px){.facts-top{gap:8px}.facts-top>*{padding:14px 15px}.facts-top>*>span{font-size:13px}.avail{align-items:flex-start;line-height:1.45}.avail i{margin-top:6px}.reel{padding-top:34px}}
+/* proposal: cards are links, service doors */
+#grid a.c{text-decoration:none;color:inherit;align-content:start}
+.svcs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.svcs i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);color:#4a4641;padding:3px 9px;border-radius:20px}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.door.ask{background:var(--ink);border-color:var(--ink);color:#fff;justify-content:space-between;padding:22px}
+.door.ask b{font-size:24px;padding:0}.door.ask b .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.door.ask p{font-size:14px;color:#bdb8b0;line-height:1.45;margin:10px 0 0}
+.door.ask em{color:#bdb8b0;padding:0}.door.ask em i{border-color:#fff;color:#fff}
+.door.ask:hover{background:#000;border-color:#000}.door.ask:hover em i{background:#fff;color:var(--ink)}
+.door{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:220px;text-decoration:none;border:1.5px solid var(--line);border-radius:18px;padding:12px 12px 18px;transition:border-color .25s,background .25s,transform .25s}
+.door:hover{border-color:var(--ink);background:#fff;transform:translateY(-3px)}
+.door .th{display:block}
+.door .th span{display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--acc2)}
+.door .th img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.door:hover .th img{transform:scale(1.06)}
+.door[href="/social"] .th img{object-position:50% 4%}/* keep the post headline in the crop */
+.door b{display:block;font-size:21px;line-height:1.1;letter-spacing:-.02em;padding:0 4px}
+.door em{display:flex;justify-content:space-between;align-items:center;font-style:normal;font-size:13px;color:var(--mute);padding:8px 4px 0}
+.door em i{font-style:normal;display:inline-flex;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);align-items:center;justify-content:center;color:var(--ink);transition:background .25s,color .25s}
+.door:hover em i{background:var(--ink);color:#fff}
+@media (max-width:980px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.door{min-height:0}.door b{font-size:18px}}
 </style>
 <script>
   (function(id){ if(!id) return;
@@ -275,41 +411,56 @@ footer h2 a:hover .serif{color:var(--acc)}
 
 <header class="nav" id="top"><div class="w">
   <a class="brand" href="#top">Mariana Schneider Lopes <span>· Senior Graphic Designer</span></a>
-  <nav><a href="#work">Work</a><a href="#how">How I work</a><a href="#about">About</a><a class="btn" href="#contact">Contact</a></nav>
+  <nav><a href="#work">Selected work</a><a href="#services">Services</a><a href="#how">How I work</a><a href="#about">About</a><a class="srch" href="/search" aria-label="Search the work"><i aria-hidden="true"></i>Search</a><a class="btn" href="#contact">Contact</a></nav>
 </div></header>
 
-<div class="band"><picture><source media="(max-width:560px)" srcset="img/pf/hero-face-m.jpg"><img src="img/pf/hero-eyes.jpg" srcset="img/pf/hero-eyes-m.jpg 900w, img/pf/hero-eyes.jpg 1736w" sizes="100vw" alt="Close-up portrait of Mariana" fetchpriority="high"></picture></div>
+<div class="band top"><picture><source media="(max-width:560px)" srcset="img/pf/hero-face-m.jpg"><img src="img/pf/hero-eyes.jpg" srcset="img/pf/hero-eyes-m.jpg 900w, img/pf/hero-eyes.jpg 1736w" sizes="100vw" alt="Close-up portrait of Mariana" fetchpriority="high"></picture>
+</div>
+
 <div class="w eyeline"><p>Trained eye. <span class="serif">Creative ideas.</span></p><small>10+ years of design</small></div>
 
 <div class="w intro">
-  <div class="k">Senior Graphic Designer · Ads, email, campaign assets &amp; e-commerce for DTC brands</div>
+  <div class="k">Senior Graphic Designer · Campaigns, e-commerce, brand identity &amp; editorial design</div>
   <h1>Mariana<br>Schneider <span class="serif">Lopes.</span></h1>
   <div class="row">
-    <p class="lead">I design <b>static and motion ads, emails and campaign assets</b> for fashion, lifestyle, home and other DTC brands, built in <b>variations ready for A/B testing</b>. 10+ years turning briefs into campaigns. <b>AI is part of my production process</b>: more concepts and variations, same brand standards, less time.</p>
-    <div class="ctas"><a class="pill dark" href="#work">See the campaigns ↓</a><a class="pill" href="mailto:marianaschneiderlopes@gmail.com?subject=Senior%20Graphic%20Designer">Email me</a></div>
+    <p class="lead">I design ads, emails, social media, product pages, brands and catalogs. Each piece is made for a clear purpose.</p>
+    <div class="ctas"><a class="pill dark" href="#work">See the work ↓</a><a class="pill" href="mailto:marianaschneiderlopes@gmail.com?subject=Senior%20Graphic%20Designer">Email me</a></div>
   </div>
 </div>
 
-<div class="marq" aria-hidden="true"><div class="t"><span>Static &amp; motion ads<i></i>A/B creative testing<i></i>Creative variations<i></i>Paid social<i></i>DTC brands<i></i>Lifestyle advertising<i></i>Product-focused graphics<i></i>Promotional creatives<i></i>Conversion-focused design<i></i>Creative briefs → assets<i></i>Brand guidelines<i></i>AI-powered production<i></i>Email marketing<i></i>Product pages<i></i>Feed · Stories · Reels<i></i></span><span>Static &amp; motion ads<i></i>A/B creative testing<i></i>Creative variations<i></i>Paid social<i></i>DTC brands<i></i>Lifestyle advertising<i></i>Product-focused graphics<i></i>Promotional creatives<i></i>Conversion-focused design<i></i>Creative briefs → assets<i></i>Brand guidelines<i></i>AI-powered production<i></i>Email marketing<i></i>Product pages<i></i>Feed · Stories · Reels<i></i></span></div></div>
+<div class="reel" id="reel" aria-label="Highlights from the portfolio"><div class="t" id="reelT"></div></div>
+
+<div class="w facts-top">
+  <a href="/cases/holiday-emails"><b><span class="sr">$185K</span><span aria-hidden="true">$<em class="cnt" data-to="185">185</em>K</span></b><span>Email revenue in one holiday month</span></a>
+  <a href="/cases/housewares-catalog"><b><span class="sr">600+ SKUs</span><span aria-hidden="true"><em class="cnt" data-to="600">600</em>+ SKUs</span></b><span>Catalog delivered in 3 months</span></a>
+  <a href="/cases/ecommerce-ux"><b><span class="sr">9k → 200k</span><span aria-hidden="true">9k → <em class="cnt" data-from="9" data-to="200">200</em>k</span></b><span>Followers within 6 months of an e-commerce launch</span></a>
+  <div><b><span class="sr">10+ years</span><span aria-hidden="true"><em class="cnt" data-to="10">10</em>+ years</span></b><span>Designing for consumer brands</span></div>
+</div>
+<p class="w avail"><i></i>Based in Brazil · GMT−3, 1–2 hours from New York · Open to remote work or relocation</p>
+
+<div class="marq" hidden aria-hidden="true"><div class="t"><span>Static &amp; motion ads<i></i>A/B creative testing<i></i>Creative variations<i></i>Paid social<i></i>DTC brands<i></i>Lifestyle advertising<i></i>Product-focused graphics<i></i>Promotional creatives<i></i>Conversion-focused design<i></i>Creative briefs → assets<i></i>Brand guidelines<i></i>AI-powered production<i></i>Email marketing<i></i>Product pages<i></i>Feed · Stories · Reels<i></i></span><span>Static &amp; motion ads<i></i>A/B creative testing<i></i>Creative variations<i></i>Paid social<i></i>DTC brands<i></i>Lifestyle advertising<i></i>Product-focused graphics<i></i>Promotional creatives<i></i>Conversion-focused design<i></i>Creative briefs → assets<i></i>Brand guidelines<i></i>AI-powered production<i></i>Email marketing<i></i>Product pages<i></i>Feed · Stories · Reels<i></i></span></div></div>
 
 
 
 <section id="work" style="padding-top:72px"><div class="w">
-  <div class="sh rv"><h2>Selected <span class="serif">campaigns.</span></h2>
-    
-  </div>
-  <p class="langnote">Several campaigns were originally created in Portuguese for Brazilian brands. I recreated some of them in English myself; the others keep their original Portuguese copy, with each case explained in English.</p>
+  <div class="sh rv"><h2>Selected <span class="serif">work.</span></h2><p>Three projects to start with. Every case opens on its own page, with the brief, what I did and the result up top.</p></div>
   <div class="grid" id="grid"></div>
-  
+</div></section>
+
+<section id="services" style="padding-top:24px"><div class="w">
+  <div class="sh rv"><h2>Work by <span class="serif">service.</span></h2><p>Looking for something specific? Search it, or open a door to see every project of that kind, including campaigns where it was one of the pieces.</p></div>
+  <form class="hsearch" action="/search" role="search"><label class="sr" for="hq">Search the work</label><input id="hq" name="q" type="search" autocomplete="off" placeholder="Search: email, Amazon, logo, skincare…"><button type="submit">Search</button></form>
+  <div class="doors rv" id="doors"></div>
+  <p class="langnote" style="margin-top:22px">Several projects were created in Portuguese for Brazilian brands. Each case is explained in English.</p>
 </div></section>
 
 <section id="how" style="padding-top:40px"><div class="w">
-  <div class="sh rv"><h2>How I <span class="serif">work.</span></h2><p>What a creative strategist gets when they send me a brief.</p></div>
+  <div class="sh rv"><h2>How I <span class="serif">work.</span></h2><p>From the brief to the final files.</p></div>
   <div class="pil rv">
-    <div><b>01</b><h3>Brief → hook</h3><p>I start from the audience and the offer, not the layout. Every ad has one job and one idea, written and designed to stop the thumb in the first second.</p></div>
-    <div><b>02</b><h3>Built to be tested</h3><p>Each concept ships as a set: different hooks, angles, colors and layouts, so the team learns what converts instead of guessing.</p></div>
-    <div><b>03</b><h3>AI in the pipeline</h3><p>Hyperrealistic lifestyle shots, outpainting, product-in-hand scenes and fast resizes, generated and art-directed by me, always true to the real product.</p></div>
-    <div><b>04</b><h3>Fast, without the mess</h3><p>Urgent requests and high volume are normal. Clean Figma files, every format (feed, stories, landscape, banners) and brand guidelines respected.</p></div>
+    <div><b>01</b><h3>Brief first</h3><p>Before I start designing, I look at who the piece is for and what it sells. Each piece gets one message and one clear action.</p></div>
+    <div><b>02</b><h3>Versions to test</h3><p>I deliver more than one option, with different headlines, images and layouts, so the team can see which one performs better.</p></div>
+    <div><b>03</b><h3>AI as a tool</h3><p>I use AI for product scenes, extended backgrounds and resizes. I direct and retouch each image so the product looks like the real one.</p></div>
+    <div><b>04</b><h3>Organized delivery</h3><p>Short deadlines and high volume are part of the job. Files arrive named, organized and in every size the channel needs, following the brand guidelines.</p></div>
   </div>
 </div></section>
 
@@ -325,17 +476,15 @@ footer h2 a:hover .serif{color:var(--acc)}
   </div>
   <div class="rv">
     <p>I'm a Senior Graphic Designer who grew up inside marketing teams. I've built a marketing department from scratch for a cosmetics and home-fragrance brand, designed for fashion retailers and housewares manufacturers, and today run my own creative studio serving brands on tight timelines.</p>
-    <p>What I bring to a performance team: I read a brief like a strategist, I design like a brand guardian, and I produce like there's a launch tomorrow, because there usually is. I'm proactive, I flag ideas before I'm asked, and I'm happy with paid practical assessments.</p>
+    <p>Because I know the marketing side, I can work straight from a brief and suggest ideas along the way. I'm used to tight deadlines and high volume, and I'm happy to do a paid test task.</p>
     <div class="chips">
-      <div class="l">Paid social &amp; e-commerce</div>
-      <span>Meta ads</span><span>A/B creative variations</span><span>Feed · Stories · Reels formats</span><span>Promotional &amp; sale creatives</span><span>Lifestyle ads</span><span>Product graphics</span><span>PDP design</span><span>Email design</span><span>Copywriting</span>
-      <div class="l">UI &amp; digital</div>
-      <span>UI design</span><span>Product detail pages (PDP)</span><span>Landing pages</span><span>E-commerce flows</span><span>Mobile-first layouts</span><span>Design systems</span><span>Wireframes &amp; prototypes</span><span>UI mockups for ads</span>
-      <div class="l">Tools</div>
-      <span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>InDesign</span><span>After Effects</span><span>Premiere Pro</span><span>Klaviyo</span><span>HTML email</span>
-      <div class="l">AI</div>
-      <span>Claude</span><span>Claude in Figma</span><span>ChatGPT</span><span>Gemini</span><span>Midjourney</span><span>Magnific</span><span>Nano Banana</span><span>Seedream</span><span>Flux</span><span>Adobe Firefly</span><span>Photoshop Generative Fill</span><span>Figma AI</span><span>ElevenLabs</span><span>AI outpainting &amp; upscaling</span><span>AI lifestyle &amp; product imagery</span><span>Prompt engineering</span>
+      <div class="l">Skills</div>
+      <span>Meta ads</span><span>A/B variations</span><span>Email design</span><span>Product pages</span><span>Landing pages</span><span>Sale creatives</span><span>Social media</span><span>Brand identity</span><span>Catalogs &amp; decks</span><span>Mobile-first layouts</span><span>Design systems</span><span>Copywriting</span>
     </div>
+    <dl class="tools">
+      <div><dt>Tools</dt><dd>Figma · Photoshop · Illustrator · InDesign · After Effects · Premiere Pro · PowerPoint · Klaviyo · HTML email</dd></div>
+      <div><dt>AI</dt><dd>Claude · ChatGPT · Gemini · Midjourney · Magnific · Nano Banana · Seedream · Flux · Firefly · Figma AI · ElevenLabs</dd></div>
+    </dl>
   </div>
 </div></section>
 
@@ -349,168 +498,33 @@ footer h2 a:hover .serif{color:var(--acc)}
   <div class="copy">© 2026 Mariana Schneider Lopes. Brand assets shown belong to their owners; some campaigns are concept work created for portfolio purposes.</div>
 </div></footer>
 
-<div class="m" id="m" role="dialog" aria-modal="true"><div class="mp"><button class="x" aria-label="Close">×</button><div id="mc"></div></div></div>
-<div class="lb" id="lb"><button class="lbx" aria-label="Close image">×</button><img alt=""></div>
-
+<script src="/assets/work.js"></script>
 <script>
-var P='img/pf/';
-var C=[
-{id:'crewneck',cat:'Fashion & apparel',concept:1,f:'fashion ab ai',brand:'Fashion & apparel',title:'Looking For Love? Crewneck',cover:'hood-back',
- tags:['Meta ads','Designed for A/B testing','AI lifestyle photography','Feed + Stories'],
- blurb:'"Phone in hand" ads where the screen is the product page.',
- brief:'Launch the lilac "Looking For Love?" crewneck with static ads for feed and stories. Use our studio photos, follow the brand style, and give us variations to test.',
- read:'The back print is the hero and the copy is already written on it. People shop from their phones, so the ad should feel like someone showing you the product page they just found.',
- ap:'I art-directed hyperrealistic AI shots of the same model wearing the real sweatshirt and holding a phone close to the camera, then designed a working product page inside the screen. The headlines play on the print: "Looking for love?"',
- ou:'A set designed for A/B testing: front versus back on screen, a coffee moment versus a product focus, and an ad that is the product page itself. The same visual system covers feed and stories.',
- ai:'<b>AI-assisted.</b> 5 studio photos became 4 new lifestyle scenes and 6 product stills, with the same model, garment and print. Screens were generated green and replaced with a real UI designed in Figma, so fingers sit naturally over the phone.',
- gal:[['Feed 4:5 · variations designed for A/B testing','g3',[['hood-sip','<b>A · Sip. Scroll. Fall in love.</b> Front of the garment on screen'],['hood-back','<b>B · The back does the flirting.</b> Back print on screen'],['hood-pdp','<b>C · The ad is the product page.</b> Three angles, "It\'s a match." sticker']]],
-      ['Stories 9:16','g3',[['hood-story-sip','Iced-coffee close-up, extended with AI'],['hood-story-back','<b>Turn heads. Literally.</b> Back print, no phone'],['hood-pdp-story','PDP-style story with a ticker taken from the print']]],
-      ['Product stills · generated with AI','g1',[['hood-stills','<b>Six views of the real garment.</b> Front, back, 3/4 and flat, ready for the product page and marketplaces']]],
-      ['Before and after','g1',[['hood-before-after','<b>From the client\'s studio photos to a full campaign kit.</b> Same garment, print and color']]]]},
-{id:'winter',cat:'Fashion · Menswear',concept:1,f:'fashion ab ai',brand:'Menswear',title:'Winter Knitwear',cover:'win-gray',
- tags:['Designed for A/B testing','14 pieces','3 colorways × 4 formats','AI lifestyle'],
- blurb:'14 pieces: 3 color versions × 4 formats, plus a native notification series.',
- brief:'Winter campaign for the ribbed knit in gray and black. We need one version per color, one with both, in every Meta format, plus a "reminder" idea that feels like a phone notification.',
- read:'With one product, color is the cleanest variable to test, so every format should exist in gray, black and both. The notification needs to look like iOS, not like an ad, or people will scroll past it.',
- ap:'One modular grid system, rolled out fast: 3 color versions (gray, black, both) × 4 formats (feed A, feed B with vertical type, stories, square), each with its own headline. Then a notification series over AI lifestyle scenes, with two scenes in two formats each.',
- ou:'14 ready-to-ship pieces from one system, designed for A/B testing on two axes: color and layout. The notification series adds a third test: native-looking versus classic ad.',
- ai:'<b>AI-assisted.</b> The lifestyle scenes were generated with the same model and the same knit, then refined. For example, a coat he was holding was removed so the sweater stays the hero.',
- gal:[['Gray · 4 formats','g4',[['win-gray','Feed A · <i>Wear the warmth.</i>'],['win-gray-b','Feed B · <i>Gray days, soft knits.</i>'],['win-gray-sq','Square 1:1'],['win-gray-story','Stories 9:16']]],
-      ['Black · 4 formats','g4',[['win-black','Feed A'],['win-black-b','Feed B · <i>Black goes with winter.</i>'],['win-black-sq','Square 1:1'],['win-black-story','Stories 9:16']]],
-      ['Both colors · 4 formats','g4',[['win-duo','Feed A · <i>Two shades of warm.</i>'],['win-duo-b','Feed B · <i>Pick your shade.</i>'],['win-duo-sq','Square 1:1'],['win-duo-story','Stories 9:16']]],
-      ['Notification concept · AI lifestyle · 2 scenes × 2 formats','g4',[['win-keys','Feed · <i>Don\'t forget your keys. Or your knit.</i>'],['win-keys-story','Stories'],['win-car-feed','Feed · <i>Cold start? Not in this knit.</i>'],['win-car-story','Stories']]]]},
-{id:'jogger',cat:'Fashion & apparel',concept:1,f:'fashion ab ai email',brand:'Fashion & apparel',title:'The Everyday Jogger',cover:'jog-a',
- tags:['Designed for A/B testing','19 pieces','Review-led','AI lifestyle','Email'],
- blurb:'19 pieces across 6 formats: headline, color and layout variations.',
- brief:'Ads and an email for the jogger in Sand and Moss. Use the reviews ("from 1,000+ reviews", "Their word, not ours"), keep the seamless studio look, and include an A/B test and a "pick your color" idea.',
- read:'A basic jogger is a crowded category, so the customer\'s words sell it better than ours. The test plan should isolate one variable at a time: headline, color, then layout.',
- ap:'A review-led system rolled out to every placement: feed 4:5, square 1:1, stories, landscape 1.91:1, web banners and email. Each format has a variation designed for A/B testing (control versus new headline, Sand versus Moss, single versus split layout). AI lifestyle scenes add two more concepts, each in two layouts.',
- ou:'19 ready-to-ship pieces from one system, with a clear test variable in every pair and a matching launch email.',
- ai:'<b>AI-assisted.</b> The lifestyle scenes were generated from the real product photos, with color-accurate joggers. The backgrounds were color-matched so every photo blends into the ad canvas.',
- gal:[['Feed 4:5 · headline & color variations','g3',[['jog-a','<b>Control</b> · <i>Softest pair you\'ll own.</i>'],['jog-b-headline','<b>Headline</b> · <i>Made for doing nothing.</i>'],['jog-moss','<b>Color</b> · Moss']]],
-      ['Feed 4:5 · layout variations','g2',[['jog-angles','Every angle, easy'],['jog-pick','Pick your color']]],
-      ['Square 1:1 · review-led, Sand vs Moss','g2',[['jog-sq-sand','Sand'],['jog-sq-moss','Moss']]],
-      ['Stories 9:16 · A vs B','g2',[['jog-story-a','A · Single look'],['jog-story','B · Pick your color']]],
-      ['Landscape 1.91:1 · A vs B','g2',[['jog-land-a','A · Three angles'],['jog-land-b','B · Two colors']]],
-      ['Web banners 735×272 · A vs B','g2',[['jog-banner-a','A · Moss, front'],['jog-banner-b','B · Sand, back + CTA']]],
-      ['AI lifestyle · 2 scenes × 2 layouts','g4',[['jog-home','Home · A'],['jog-home-b','Home · B · <i>Do nothing, beautifully.</i>'],['jog-market','Market · A'],['jog-market-b','Market · B · review-led']]],
-      ['Email','phone',[['jog-email','Launch email · 600px']]]]},
-{id:'cerejeira',cat:'Home fragrance · Ads + PDP',pt:1,concept:1,f:'email ai',brand:'Home fragrance',title:'Cerejeira: Ads + Product Page',cover:'cer-a',
- tags:['Feed ads','Product detail page','AI scene','PT copy'],
- blurb:'Selling a scent on a screen, from the ad to the add-to-cart.',
- brief:'Ads and a product page for the Cerejeira (cherry blossom) diffuser, following the brand manual. The copy should be highly persuasive and convert.',
- read:'Nobody can smell a screen. The job is to make the notes feel tangible and to answer every buying objection before it comes up.',
- ap:'Ads built around the question "What does your home smell like?", plus a long-scroll PDP: a hero with sizes and benefits, an AI living room with hotspots for the top, heart and base notes, moments of use, cross-sell, a kit banner, reviews and an FAQ.',
- ou:'One consistent journey from the feed to the add-to-cart, with every PDP section answering an objection.',
- ai:'<b>AI-assisted.</b> The olfactory-notes section uses an AI-generated living room styled to the scent, in place of an abstract diagram.',
- gal:[['Feed ads','g4',[['cer-a','Blooms all year'],['cer-b','What does your home smell like?'],['cer-c','Notes arc'],['cer-e','The ritual in 3 steps']]],['Product detail page · desktop','desk',[['cer-pdp','Full PDP, 1440px']]]]},
-{id:'carperfume',cat:'Car fragrance · Ads + email',pt:1,concept:1,f:'ab email',brand:'Car fragrance',title:'Car Perfume Launch',cover:'car-viagem',
- tags:['Feed + Stories','Email marketing','UI-inspired concepts','PT copy'],
- blurb:'Travel mode, a "what\'s that smell?" chat, and an email that gets sprayed.',
- brief:'Launch campaign for the car perfume line (Malbec, Chardonnay, Cabernet): feed, stories and a standout email. The bottle should "spray" the email, with part of the photo inside a frame and part breaking out of it.',
- read:'Most people never think about how their car smells. The ads need hooks from car life (road trips, passengers asking about the smell) before they talk about the product.',
- ap:'Five feed concepts with different hooks (iOS-style toggles, a WhatsApp chat, a focus zoom on the bottle, an aroma menu, a notes anatomy), stories with a direct CTA, and an email that opens with "Careful: this email was just perfumed."',
- ou:'A launch kit with distinct creative angles designed for A/B testing, and an email built on best practices: a clear hero CTA, scannable sections and the offer at the end.',
- ai:'',
- gal:[['Feed 4:5 · five hooks, designed for A/B testing','g3',[['car-viagem','<b>Travel mode</b>: iOS toggles'],['car-cheiro','<b>"What\'s that smell?"</b> chat'],['car-zoom','<b>Focus zoom</b> on the bottle'],['car-carta','<b>Aroma menu</b>: pick your vintage'],['car-anatomia','<b>Anatomy</b>: notes call-outs']]],['Stories','g2',[['car-story-borrife','Spray. Breathe. Go.'],['car-story-viagem','Turn on travel mode']]],['Email','phone',[['car-email','"This email was just perfumed" · 600px']]]]},
-{id:'ou-baskets',cat:'Housewares',pt:1,concept:1,f:'ab',brand:'Housewares',title:'Recycled Baskets',cover:'ou-cesto-a',
- tags:['Designed for A/B testing','4 colorways × 2 layouts','Sustainability claim','PT copy'],
- blurb:'4 colors, 2 layouts each: 8 variations ready to test.',
- brief:'Static ads for the organizer baskets made from 100% post-consumer plastic, in white, graphite, cream and blue, using our existing product photos.',
- read:'With four colorways, the smartest move is a system: one layout pair per color, so the team can test layout and color as separate variables. The recycled claim should feel like a benefit, not a lecture.',
- ap:'Two layouts for every color. <b>A</b>: a full-bleed lifestyle photo with a floating white card, "A new life to organize yours." <b>B</b>: a framed photo on a background tinted to match the product, with a stronger headline, "Every basket had another life." The post-consumer claim sits in a circular seal, recolored for each shade.',
- ou:'Eight variations from one system: 4 colorways × 2 layouts, designed for A/B testing, so the winning layout can be rolled out to every color.',
- ai:'',
- gal:[['White · A vs B','g2',[['ou-cesto-branco-a','<b>A</b> · Lifestyle + floating card'],['ou-cesto-branco-b','<b>B</b> · Framed photo + headline']]],
-      ['Graphite · A vs B','g2',[['ou-cesto-grafite-a','<b>A</b> · Lifestyle + floating card'],['ou-cesto-grafite-b','<b>B</b> · Framed photo + headline']]],
-      ['Cream · A vs B','g2',[['ou-cesto-creme-a','<b>A</b> · Lifestyle + floating card'],['ou-cesto-creme-b','<b>B</b> · Framed photo + headline']]],
-      ['Blue · A vs B','g2',[['ou-cesto-azul-a','<b>A</b> · Lifestyle + floating card'],['ou-cesto-azul-b','<b>B</b> · Framed photo + headline']]]]},
-{id:'ou-bath',cat:'Housewares',pt:1,concept:1,f:'ai',brand:'Housewares',title:'Bath Kit',cover:'ou-kit-areia',
- tags:['Lifestyle ads','AI outpainting','Colorways','PT copy'],
- blurb:'Small rituals, well kept.',
- brief:'Ads for the ceramic bath kit in its colorways. The supplied photos were tightly cropped, so please avoid white gradient fills to make them fit the format.',
- read:'This product sells a feeling: a calm, curated bathroom. The photo has to breathe, and patched edges would kill the premium look.',
- ap:'I expanded each photo with AI so it fills the 4:5 frame naturally, then set a short, quiet headline with only a weight contrast in the same typeface.',
- ou:'A consistent colorway series that looks shot for the format, with no visible patches or gradients.',
- ai:'<b>AI-assisted.</b> The original photos were outpainted with AI to fit 4:5 seamlessly, with no gradient fills.',
- gal:[['Colorways','g3',[['ou-kit-areia','Sand'],['ou-kit-pedra','Stone'],['ou-kit-rose','Rosé']]]]},
-{id:'ou-freshlock',cat:'Housewares',pt:1,concept:1,f:'ab',brand:'Housewares',title:'Fresh Lock Glass Containers',cover:'ou-fl-temp',
- tags:['Designed for A/B testing','Product repetition','Product + lifestyle','PT copy'],
- blurb:'From the freezer to the oven in the same container.',
- brief:'Four ideas for the Fresh Lock containers: product repetition with PNGs, a lifestyle-only ad, a lifestyle + PNG mix, and one more. Use a persona and attention-grabbing headlines.',
- read:'Every container line says "airtight". The real differentiator is versatility (freezer, microwave, oven) and the range of sizes.',
- ap:'Mechanics to test: floating products at different depths with blur for dimension, an exploded view with three benefits next to a fridge shot, and a -20°C / 220°C temperature contrast.',
- ou:'A set where each ad tests a different reason to buy, not just a different layout.',
- ai:'',
- gal:[['Ad mechanics · designed for A/B testing','g3',[['ou-fl-repeat','Product repetition, depth blur'],['ou-fl-png','Exploded view + benefits'],['ou-fl-temp','Freezer to oven']]]]},
-{id:'sale',cat:'Fashion · Sale campaign',f:'fashion ai',brand:'Fashion · Sale campaign',title:'One raw photo. 6 minutes. Full rollout.',cover:'sale-45',
- tags:['Promotional creative','5 formats','AI-directed production','Speed'],
- blurb:'A whole multi-format sale campaign from a single unedited photo.',
- brief:'Urgent: "Two for 40% off" promo across every Meta format plus a web banner. Only one raw photo is available.',
- read:'Speed is the priority, but it can\'t look rushed. Consistency across formats matters more than one perfect piece.',
- ap:'I set the art direction (giant SALE type behind the subjects, offer lockup, CTA) and directed Claude in Figma to cut out the photo, build the master and roll it out to every size. Then I did a human pass on spacing and type.',
- ou:'About 6 minutes for the whole rollout: a banner, a 1.91:1 landscape, a 1:1 feed, a 4:5 feed and a 9:16 story, all consistent and ready to ship.',
- ai:'<b>AI-assisted, human-directed.</b> The speed comes from AI; the layout system, hierarchy and final polish are mine. This is how I handle high-volume, last-minute requests.',
- gal:[['From this…','g4',[['sale-raw','<b>Raw input</b>: the original, unedited photo',1]]],['…to this','g3',[['sale-45','Feed 4:5'],['sale-11','Feed 1:1'],['sale-story','Stories 9:16']]],['Wide formats','g2',[['sale-landscape','Landscape 1.91:1'],['sale-banner','Web banner 735×272']]]]}
-];
+// old links (#crewneck, #ou-baskets...) now open the case page
+(function(){var h=location.hash.slice(1);if(h&&h!=='work'&&h!=='services'&&findWork(h))location.replace('/cases/'+findWork(h).id)})();
+// rotating word: emails → ads → product pages → brands
+(function(){var r=document.getElementById('rot');if(!r||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var w=r.children,i=0;
+ setInterval(function(){var a=w[i];a.classList.remove('on');a.classList.add('out');setTimeout(function(){a.classList.remove('out')},600);i=(i+1)%w.length;w[i].classList.add('on')},2400)})();
+// visual reel: two identical sets so the loop is seamless; each image opens its case
+(function(){var set='<div class="set">'+REEL.map(function(r){var c=findWork(r[1]);
+ return '<a href="/cases/'+c.id+'"><img src="/img/reel/'+r[0]+'.jpg" width="'+r[2]+'" height="'+r[3]+'" alt="'+c.title.replace(/"/g,'')+'" fetchpriority="low" decoding="async"><em>'+c.title+'</em></a>'}).join('')+'</div>';
+ document.getElementById('reelT').innerHTML=set+set.replace('<div class="set">','<div class="set" aria-hidden="true">').replace(/<a /g,'<a tabindex="-1" ')})();
+// selected work: 3 cases
 var grid=document.getElementById('grid');
-grid.innerHTML=C.map(function(c,i){
- return '<button class="c rv" data-f="'+c.f+'" data-i="'+i+'"><div class="cov"><img loading="lazy" src="'+P+c.cover+'-t.jpg" alt=""></div>'+
- '<div class="cb"><small><span>'+String(i+1).padStart(2,'0')+'</span>'+c.cat+'</small><h3>'+c.title+'</h3></div><div class="open"><span>View campaign</span><b>→</b></div></button>';
-}).join('')+
- '<a class="c rv more" href="more-work.html" data-f="fashion ab ai email"><div class="cov"><img loading="lazy" src="'+P+'more-t.jpg" alt=""><span class="mtx"><b>More work</b><i>Email · Brand identity · Catalogs · Social</i></span></div>'+
- '<div class="cb"><small><span>+</span>Beyond ads</small><h3>See other kinds of work</h3></div><div class="open"><span>View more</span><b>→</b></div></a>';
-// mobile: color the card in the middle of the screen
+grid.innerHTML=FEATURED.map(function(id,i){var c=findWork(id);
+ return '<a class="c rv" href="/cases/'+c.id+'"><div class="cov"><img loading="lazy" src="'+c.cover+'" alt="'+c.title.replace(/"/g,'')+'"></div>'+
+ '<div class="cb"><small><span>'+String(i+1).padStart(2,'0')+'</span>'+c.client+(c.kind==='concept'?' · Concept':'')+'</small><h3>'+c.title+'</h3>'+
+ '<div class="svcs">'+c.svc.map(function(s){return '<i>'+SERVICES[s].short+'</i>'}).join('')+'</div></div><div class="open"><span>View case</span><b>→</b></div></a>';
+}).join('');
+// work by service: one door per service, plus a brief card so the grid closes at 4 x 2
+document.getElementById('doors').innerHTML=SERVICE_ORDER.map(function(s){var L=workIn(s).filter(function(w){return w.svc[0]===s}).concat(workIn(s).filter(function(w){return w.svc[0]!==s}));
+ return '<a class="door" href="/'+s+'"><span class="th"><span><img loading="lazy" src="'+(DOOR_COVER[s]||L[0].cover)+'" alt="'+SERVICES[s].name+' work"></span></span>'+
+ '<span><b>'+SERVICES[s].name+'</b><em>'+L.length+' project'+(L.length>1?'s':'')+'<i>→</i></em></span></a>';
+}).join('')+'<a class="door ask" href="#contact"><span><b>Need something <span class="serif">else?</span></b><p>Landing pages, packaging or a mix of everything. Send the brief.</p></span><em>Get in touch<i>→</i></em></a>';
+// mobile: mini zoom on the card in the middle of the screen
 if(matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){var mo=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting)})},{rootMargin:'-40% 0px -40% 0px'});document.querySelectorAll('#grid .c').forEach(function(c){mo.observe(c)})}
-// filters
-document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){
- document.querySelectorAll('.filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
- var f=b.dataset.f;document.querySelectorAll('#grid .c').forEach(function(c){c.classList.toggle('hide',f!='all'&&c.dataset.f.split(' ').indexOf(f)<0)});
- ev&&ev('Filtro '+b.textContent);
-}});
-// modal
-var m=document.getElementById('m'),mc=document.getElementById('mc');
-function fig(x,cls){return '<figure'+(x[2]===1?' class="before"':'')+'><img loading="lazy" src="'+P+x[0]+'.jpg" alt="'+x[1].replace(/<[^>]+>/g,'').replace(/"/g,'')+'"><figcaption>'+x[1]+'</figcaption></figure>'}
-function openC(i,deep){var c=C[i];
- var h='<div class="mh"><small>'+c.brand+(c.concept?' · Independent concept':' · Client work')+'</small><h2>'+c.title+'</h2><div class="meta">'+c.tags.map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div>'+
- '<div class="brief"><div><b>The brief · summarized</b><p>“'+c.brief+'”</p></div><div><b>What I also understood</b><p>'+c.read+'</p></div></div>'+
- (c.pt?'<p class="ptnote">Created for a Brazilian brand, so the ad copy is in Portuguese. The case is explained here in English.</p>':'')+'<div class="cao"><div><b>What I did</b><p>'+c.ap+'</p></div><div><b>What it delivers</b><p>'+c.ou+'</p></div></div>'+
- (c.ai?'<div class="ainote"><div>'+c.ai+'</div></div>':'');
- var side=h.slice(h.indexOf('<div class="brief">'));h=h.slice(0,h.indexOf('<div class="brief">'))+'<div class="mbody"><div class="gal">';
- c.gal.forEach(function(g){h+='<h4>'+g[0]+'</h4>';
-  if(g[1]=='phone'){h+='<div class="phones">'+g[2].map(function(x){return '<div><div class="phone"><div class="screen"><img src="'+P+x[0]+'.jpg" alt=""></div><span class="hint"><i class="mouse"></i>Scroll to read the email<i class="chev"></i></span></div><div class="pcap">'+x[1]+'</div></div>'}).join('')+'</div>'}
-  else if(g[1]=='desk'){h+=g[2].map(function(x){return '<div class="desk"><div class="bar"><i></i><i></i><i></i></div><div class="vp"><img src="'+P+x[0]+'.jpg" alt=""></div><span class="hint"><i class="mouse"></i>Scroll the product page<i class="chev"></i></span></div><div class="pcap">'+x[1]+' · <a href="#" data-z="'+P+x[0]+'.jpg">open full size</a></div>'}).join('')}
-  else h+='<div class="gr '+g[1]+'">'+g[2].map(fig).join('')+'</div>';
- });
- mc.innerHTML=h+'</div><aside class="side"><div class="sidek">The case</div>'+side+'</aside></div>';mc.querySelectorAll('.screen,.vp').forEach(function(sc){sc.addEventListener('scroll',function(){var hn=sc.parentNode.querySelector('.hint');if(hn)hn.classList.toggle('gone',sc.scrollTop>40)},{passive:true})});m.classList.add('on');document.body.style.overflow='hidden';m.scrollTop=0;if(deep)history.replaceState(null,'','#'+c.id);else if(history.state&&history.state.l==='case')history.replaceState({l:'case'},'','#'+c.id);else history.pushState({l:'case'},'','#'+c.id);ev&&ev('Abriu '+c.title);
-}
-function hideC(){m.classList.remove('on');document.body.style.overflow=''}
-function closeC(){if(!m.classList.contains('on'))return;if(history.state&&history.state.l==='case')history.back();else{hideC();history.replaceState(null,'',location.pathname+location.search)}}
-function lbOn(){if(!(history.state&&history.state.l==='lb'))history.pushState({l:'lb'},'',location.href)}
-function lbOff(){var L=document.getElementById('lb');if(!L.classList.contains('on'))return;if(history.state&&history.state.l==='lb')history.back();else L.classList.remove('on')}
-addEventListener('popstate',function(){var L=document.getElementById('lb');if(L.classList.contains('on')){L.classList.remove('on');return}if(m.classList.contains('on')){hideC();if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)}});
-grid.addEventListener('click',function(e){var c=e.target.closest('.c');if(c&&c.dataset.i!==undefined)openC(+c.dataset.i);else if(c)ev&&ev('Clicou More work')});
-m.addEventListener('click',function(e){if(e.target===m||e.target.classList.contains('x'))closeC()});
-var lb=document.getElementById('lb');
-var SEL='.gr img';
-(function(){var lb=document.getElementById('lb'),img=lb.querySelector('img'),set=[],i=0;
- lb.insertAdjacentHTML('beforeend','<button class="nv pv" aria-label="Previous image">←</button><button class="nv n" aria-label="Next image">→</button><span class="ct"></span>');
- var bp=lb.querySelector('.nv.pv'),bn=lb.querySelector('.nv.n'),ct=lb.querySelector('.ct');
- function show(k){if(k<0||k>=set.length)return;i=k;img.style.opacity=0;setTimeout(function(){img.src=set[i];img.style.opacity=1},90);
-  ct.textContent=(i+1)+' / '+set.length;ct.style.display=set.length>1?'':'none';bp.classList.toggle('off',i==0);bn.classList.toggle('off',i==set.length-1)}
- window.openLB=function(t,scope){set=[].slice.call(scope.querySelectorAll(SEL)).map(function(x){return x.dataset.z||x.src});i=Math.max(0,set.indexOf(t.dataset.z||t.src));lb.classList.add('on');lbOn();show(i)};
- bp.onclick=function(e){e.stopPropagation();show(i-1)};bn.onclick=function(e){e.stopPropagation();show(i+1)};
- img.onclick=function(e){e.stopPropagation()};
- document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key=='ArrowRight')show(i+1);if(e.key=='ArrowLeft')show(i-1)});
- var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
- lb.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){show(dx<0?i+1:i-1)}x0=null},{passive:true});
-})();
-mc.addEventListener('click',function(e){var t=e.target;if(t.matches('.gr img'))openLB(t,mc);
- if(t.dataset.z){e.preventDefault();var im=lb.querySelector('img');im.src=t.dataset.z;im.style.opacity=1;lb.querySelector('.ct').style.display='none';lb.querySelectorAll('.nv').forEach(function(b){b.classList.add('off')});lb.classList.add('on');lbOn()}});
-lb.onclick=function(e){if(e.target.closest('.nv'))return;lbOff()};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(lb.classList.contains('on'))lbOff();else closeC()}});
-// deep link
-(function(){var h=location.hash.slice(1);C.forEach(function(c,i){if(c.id===h)setTimeout(function(){openC(i,true)},300)})})();
+document.addEventListener('click',function(e){var a=e.target.closest('#grid a.c, .door');if(a&&window.ev)ev((a.classList.contains('door')?'Porta ':'Case ')+a.getAttribute('href'))});
+try{if(!sessionStorage.getItem('ms-ref')){var q0=new URLSearchParams(location.search);sessionStorage.setItem('ms-ref',(q0.get('ref')||q0.get('utm_source')||location.pathname.replace(/^\/|\/$|\.html$/g,'').replace(/^index$/,'')||'link direto').toLowerCase())}}catch(e){}
 // nav border + reveal
 var nav=document.querySelector('header.nav');addEventListener('scroll',function(){nav.classList.toggle('s',scrollY>10)},{passive:true});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(el.parentNode.id==='grid'?(i%2)*.08:0)+'s';io.observe(el)})}else document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});
@@ -536,7 +550,7 @@ var ev=(function(){
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ tempo(); visivel=false; enviar(resumo('saida')); } else { visivel=true; ultimo=Date.now(); } });
   addEventListener('pagehide',function(){ enviar(resumo('saida')); });
   setInterval(function(){ if(visivel) enviar(resumo('parcial')); },15000);
-  [['#how','How I work'],['#work','Campaigns'],['#about','About'],['#contact','Contato']].forEach(function(p){
+  [['#how','How I work'],['#work','Selected work'],['#services','Services'],['#about','About'],['#contact','Contato']].forEach(function(p){
     var el=document.querySelector(p[0]); if(!el||!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ secoes.push(p[1]); o.disconnect(); } },{threshold:.2}).observe(el);
   });
@@ -544,6 +558,22 @@ var ev=(function(){
 })();
 document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
  if(h.indexOf('wa.me')>-1)ev('WhatsApp');else if(h.indexOf('mailto:')===0)ev('E-mail');else if(h.indexOf('linkedin')>-1)ev('LinkedIn')},true);
+</script>
+<script>
+/* numbers count up from zero the first time they scroll into view */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.cnt'));
+  if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  els.forEach(function(e){e.textContent=e.dataset.from||'0'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(!en.isIntersecting) return; io.unobserve(en.target);
+    var e=en.target, a=+(e.dataset.from||0), b=+e.dataset.to, t0=null, dur=1400;
+    function step(t){ if(!t0) t0=t; var p=Math.min(1,(t-t0)/dur), k=1-Math.pow(1-p,3); e.textContent=Math.round(a+(b-a)*k); if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+    setTimeout(function(){ e.textContent=b; }, dur+400); /* safety: always land on the real number */
+  })},{threshold:.6});
+  els.forEach(function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>
