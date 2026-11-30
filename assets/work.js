@@ -19,8 +19,8 @@ var SERVICE_ORDER = ['ads', 'social', 'email', 'ecommerce', 'ai', 'brand', 'prin
 /* One cover image per service door on the home page */
 var DOOR_COVER = { ads: '/img/pf/sale-landscape.jpg', social: '/img/eq/post-05.jpg', email: '/img/doors/email-neutral.jpg', ecommerce: '/img/more/ux-cover.jpg', ai: '/img/ai/cerejeira-ai-01.jpg', brand: '/img/reel/cris.jpg', print: '/img/reel/yoi.jpg' };
 
-/* The 3 highlights on the home page, in order */
-var FEATURED = ['holiday-emails', 'skincare-launch', 'ecommerce-ux'];
+/* The 4 highlights on the home page, in order */
+var FEATURED = ['holiday-emails', 'skincare-launch', 'amazon-listing', 'housewares-catalog'];
 
 /* Home reel, best first: [thumb file in /img/reel/, case id, width, height] */
 var REEL = [
@@ -72,7 +72,7 @@ var WORK = [
     { t: 'Campaign emails · scroll inside each phone', type: 'phones', svc: 'email', items: [[mo('gang-basicos.jpg'), 'Basics · 4 looks'], [mo('gang-shorts.gif'), 'Shorts for every moment'], [mo('gang-saldos.gif'), 'Sale · countdown timer'], [mo('gang-natal.gif'), 'Merry Christmas · animated'], [mo('gang-converse.gif'), 'Converse launch · animated'], [mo('gang-verao.jpg'), 'Summer pieces · categories']] }
   ] },
 
-{ id: 'skincare-launch', title: 'Ads, Social, Email & Amazon · Skincare Launch', client: 'Cosmetics brand · Skincare', kind: 'client', svc: ['email', 'social', 'ads', 'ecommerce', 'ai'],
+{ id: 'skincare-launch', title: 'Ads, Social, Email & Amazon · Skincare Launch', client: 'Cosmetics brand · Skincare', kind: 'mixed', svc: ['email', 'social', 'ads', 'ecommerce', 'ai'],
   cover: '/img/eq/ad-3-two-drops.jpg',
   hero: '/img/eq/cover-strip.jpg', compact: 1,
   chips: [['Social', 'social'], ['Email', 'email'], ['Ads', 'ads'], ['Amazon', 'ecommerce'], ['AI', 'ai'], ['E-commerce', 'ecommerce']],
@@ -80,6 +80,7 @@ var WORK = [
   summary: [
     ['The challenge', `Launch three skincare products on social, email and Amazon, new but still part of the brand family.`],
     ['What I did', `The concept, the art-direction rules and every piece: ads, stories, feed, emails, Amazon listing and A+.`],
+    ['Client work and extension', `The ads and social posts were made for the brand. I extended the same concept on my own into email, the Amazon listing and A+.`],
     ['Art-direction rules', `Product as the hero. Caps + one italic word. Aligned pills. One CTA. Orange only as an accent.`]
   ],
   ai: `<b>AI-assisted.</b> Ingredient close-ups and skin macros are AI-generated mood images. Product photos are real.`,
@@ -110,7 +111,7 @@ var WORK = [
   ] },
 
 /* ---------------- ADS ---------------- */
-{ id: 'carperfume', title: 'Launch Ads, Stories & Email · Car Fragrance', client: 'Car fragrance', kind: 'concept', pt: 1, svc: ['ads', 'social', 'email'],
+{ id: 'carperfume', title: 'Launch Ads, Stories & Email · Car Fragrance', client: 'Car fragrance', kind: 'client', pt: 1, svc: ['ads', 'social', 'email'],
   cover: pf('car-viagem-t'),
   context: `Travel mode, a "what's that smell?" chat, and an email that gets sprayed.`,
   summary: [
@@ -143,7 +144,7 @@ var WORK = [
     { t: 'Wide formats', type: 'g2', items: [[pf('sale-landscape'), 'Landscape 1.91:1'], [pf('sale-banner'), 'Web banner 735×272']] }
   ] },
 
-{ id: 'jogger', title: 'Ad A/B Variations & Launch Email · Apparel', client: 'Fashion & apparel', kind: 'concept', svc: ['ads', 'email', 'ai'],
+{ id: 'jogger', title: 'Ad A/B Variations & Launch Email · Apparel', client: 'Fashion & apparel', kind: 'client', svc: ['ads', 'email', 'ai'],
   cover: pf('jog-a-t'),
   context: `19 pieces across 6 formats: headline, color and layout variations, plus a launch email.`,
   summary: [
@@ -165,7 +166,7 @@ var WORK = [
     { t: 'Launch email · scroll inside the phone', type: 'phones', svc: 'email', items: [[pf('jog-email'), 'Launch email · 600px']] }
   ] },
 
-{ id: 'crewneck', title: 'Ad Variations & AI Product Stills · Apparel', client: 'Fashion & apparel', kind: 'concept', svc: ['ads', 'ai'],
+{ id: 'crewneck', title: 'Ad Variations & AI Product Stills · Apparel', client: 'Fashion & apparel', kind: 'client', svc: ['ads', 'ai'],
   cover: pf('hood-back-t'),
   context: `"Phone in hand" ads where the screen is the product page.`,
   summary: [
@@ -183,7 +184,7 @@ var WORK = [
     { t: 'Before and after', type: 'g1', items: [[pf('hood-before-after'), '<b>From the client\'s studio photos to a full campaign kit.</b> Same garment, print and color']] }
   ] },
 
-{ id: 'winter', title: 'Multi-format Ads · Apparel', client: 'Menswear', kind: 'concept', svc: ['ads', 'ai'],
+{ id: 'winter', title: 'Multi-format Ads · Apparel', client: 'Menswear', kind: 'client', svc: ['ads', 'ai'],
   cover: pf('win-gray-t'),
   context: `14 pieces: 3 color versions × 4 formats, plus a native notification series.`,
   summary: [
@@ -201,7 +202,7 @@ var WORK = [
     { t: 'Notification concept · AI lifestyle · 2 scenes × 2 formats', type: 'g4', svc: 'ai', items: [[pf('win-keys'), 'Feed · <i>Don\'t forget your keys. Or your knit.</i>'], [pf('win-keys-story'), 'Stories'], [pf('win-car-feed'), 'Feed · <i>Cold start? Not in this knit.</i>'], [pf('win-car-story'), 'Stories']] }
   ] },
 
-{ id: 'housewares-ads', title: 'Ad A/B Variations · Housewares', client: 'Housewares', kind: 'concept', pt: 1, svc: ['ads', 'ai'],
+{ id: 'housewares-ads', title: 'Ad A/B Variations · Housewares', client: 'Housewares', kind: 'client', pt: 1, svc: ['ads', 'ai'],
   cover: pf('ou-cesto-a-t'),
   context: `Three product lines, three different things to test: color and layout, a premium look, and the reason to buy.`,
   summary: [
@@ -218,7 +219,7 @@ var WORK = [
   ] },
 
 /* ---------------- E-COMMERCE ---------------- */
-{ id: 'amazon-listing', date: '2026-11', title: 'Amazon Listing Images · Home Fragrance', client: 'Home fragrance', kind: 'concept', svc: ['ecommerce', 'ai'],
+{ id: 'amazon-listing', date: '2026-11', title: 'Amazon Listing Images · Home Fragrance', client: 'Home fragrance', kind: 'client', svc: ['ecommerce', 'ai'],
   cover: '/img/amz-cer/card-grid.jpg', hero: '/img/amz-cer/cover-strip.jpg',
   context: `A nine-image Amazon listing for a cherry-blossom reed diffuser by a Brazilian home-fragrance brand.`,
   summary: [
@@ -251,7 +252,7 @@ var WORK = [
   ] },
 
 /* ---------------- AI IMAGERY ---------------- */
-{ id: 'ai-scenes', title: 'AI Lifestyle Photography · Home Fragrance', client: 'Home fragrance', kind: 'concept', svc: ['ai'],
+{ id: 'ai-scenes', title: 'AI Lifestyle Photography · Home Fragrance', client: 'Home fragrance', kind: 'client', svc: ['ai'],
   cover: '/img/ai/cerejeira-ai-01.jpg',
   context: `Plain product photos turned into lifestyle scenes for two home-fragrance brands, keeping the real product.`,
   summary: [
