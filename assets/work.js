@@ -373,17 +373,25 @@ var WORK = [
       why: `Tables, callouts and chapter openers break long text into pieces you can scan.` }
   ] },
 
-{ id: 'housewares-catalog', title: 'Product Catalog · Housewares', client: 'Housewares brand', kind: 'client', svc: ['print'],
+{ id: 'housewares-catalog', title: 'Brand Launch · Housewares', client: 'Housewares brand', kind: 'client', svc: ['print', 'social', 'ecommerce'],
   cover: mo('yoi-mockup.jpg'),
-  context: `A 124-page B2B housewares catalog built from scratch.`,
+  context: `A new housewares brand, launched with 600+ imported products in about three months.`,
   summary: [
-    ['What I did', `The layout system, art direction for every product-line opener and technical grids with codes, sizes and master-box data. I also shot, retouched and cut out most of the product photos.`],
-    ['Impact', `600+ SKUs, later reused on the e-commerce site. Product descriptions were written with a marketing analyst.`]
+    ['The challenge', `600+ products arriving from China, about three months and a short budget to give them photos, a catalog, social content and an online store.`],
+    ['What I did', `Almost all of it on my own. I agreed the product labels with the factory, photographed every product (plain stills and lifestyle scenes), retouched and cut out the photos, laid out the 124-page catalog for print and digital, made the social posts and adapted the sister brand's online store to this one.`],
+    ['Impact', `One photo library fed the catalog, the store and social. Before the public launch, the store opened first to the company's 400+ employees. Product descriptions were written with a marketing analyst.`]
   ],
-  tags: ['Editorial design', 'Product photography', 'Retouching', '600+ SKUs'],
+  tags: ['Product photography', 'Retouching', 'Editorial design', 'Social media', 'E-commerce', '600+ SKUs'],
   pdf: ['Catalog_Housewares.pdf', 'Full catalog · 124 pages · PDF · 7.9 MB'],
   sections: [
-    { t: 'Spreads and line openers', type: 'g3', svc: 'print', items: [[mo('yoi-cover.jpg'), 'Cover'], [mo('yoi-paperwood.jpg'), 'Paperwood line'], [mo('yoi-wind.jpg'), 'Wind line'], [mo('yoi-temperos.jpg'), 'Spice racks'], [mo('yoi-relieve.jpg'), 'Relieve line'], [mo('yoi-nature-grid.jpg'), 'Technical product grid'], [mo('yoi-spread-trend.jpg'), 'Trend page · moodboard and palette']] }
+    { t: '01 · Product photography', type: 'g4', items: [[mo('yoi-photo-01.jpg'), ''], [mo('yoi-photo-02.jpg'), ''], [mo('yoi-photo-03.jpg'), ''], [mo('yoi-photo-04.jpg'), ''], [mo('yoi-photo-05.jpg'), ''], [mo('yoi-photo-08.jpg'), '']],
+      why: `With 600+ products and a short budget, I shot and retouched the photos myself. The lifestyle scenes were styled in two rented apartments.` },
+    { t: '02 · Catalog · 124 pages', type: 'g3', svc: 'print', items: [[mo('yoi-cover.jpg'), 'Cover'], [mo('yoi-paperwood.jpg'), 'Paperwood line'], [mo('yoi-wind.jpg'), 'Wind line'], [mo('yoi-temperos.jpg'), 'Spice racks'], [mo('yoi-relieve.jpg'), 'Relieve line'], [mo('yoi-nature-grid.jpg'), 'Technical product grid'], [mo('yoi-spread-trend.jpg'), 'Trend page · moodboard and palette']],
+      why: `It's a B2B catalog, so each product line opens with a lifestyle photo and is followed by technical grids with codes, sizes and master-box data.` },
+    { t: '03 · Social posts', type: 'row', svc: 'social', items: [[mo('yoi-post-01.jpg'), ''], [mo('yoi-post-02.jpg'), ''], [mo('yoi-post-03.jpg'), ''], [mo('yoi-post-04.jpg'), ''], [mo('yoi-post-05.jpg'), ''], [mo('yoi-post-06.jpg'), ''], [mo('yoi-post-07.jpg'), '']],
+      why: `A new brand with new line names. Each line got its own post, with the name lettered over the photo.` },
+    { t: '04 · Online store · scroll inside the screen', type: 'desks', svc: 'ecommerce', items: [[mo('ux-home.jpg'), 'Home · shop by room and product type']],
+      why: `The store reuses the UI system I built for the sister brand, with this brand's own look. <a href="/cases/ecommerce-ux">See the e-commerce UX/UI project</a>.` }
   ] },
 
 { id: 'real-estate-sales-book', title: 'Sales Book · Real Estate', client: 'Real estate developer', kind: 'client', svc: ['print', 'brand'],
@@ -435,7 +443,7 @@ var SHORT = {
   'fitness-carousels':           [`Educational content for an indoor-cycling studio.`, `Copy and design that turn neuroscience into reasons to ride.`, `Carousels that sell classes, not discounts.`],
   decks:            [`Workshop and sales decks that people can follow.`, `Master layouts, slide grid and type system for each brand.`, `Decks the client's team can keep editing.`],
   ebooks:           [`Three lead-magnet guides for a business school.`, `Covers, grid, tables and chapter openers in InDesign.`, `One recognizable series, easy to scan on screen.`],
-  'housewares-catalog':              [`A 124-page B2B catalog, built from scratch.`, `Layout system, art direction and most product photos.`, `600+ SKUs, later reused on the e-commerce site.`],
+  'housewares-catalog':              [`A new housewares brand: 600+ imported products to launch in about three months.`, `Product photos, the 124-page catalog, social posts and the online store.`, `One photo library used across catalog, store and social.`],
   'real-estate-sales-book':            [`Brand and sales book for a new residential building.`, `A logo with a pulse line and 26 A3 pages.`, `Used digitally and printed for the sales stand.`],
   'chocolate-catalog':             [`An Easter catalog where each product keeps its own look.`, `Layout, art direction and compositing.`, `23 pages that still read as one brand.`]
 };
