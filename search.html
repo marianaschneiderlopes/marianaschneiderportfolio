@@ -33,6 +33,8 @@
     <button type="button" class="sx" id="sx" aria-label="Clear search" hidden>×</button>
     <ul class="ac" id="ac" role="listbox" hidden></ul>
   </form>
+  <!-- no results: shown right under the box, where the eye already is -->
+  <div class="empty" id="none" hidden></div>
   <div class="sgroups" id="sugg">
     <div class="sugg"><span>Deliverables</span><button type="button" data-q="email">Email</button><button type="button" data-q="meta ads">Meta ads</button><button type="button" data-q="instagram">Instagram</button><button type="button" data-q="amazon listing">Amazon listing</button><button type="button" data-q="product page">Product page</button><button type="button" data-q="logo">Logo & identity</button><button type="button" data-q="catalog">Catalogs</button><button type="button" data-q="pitch deck">Decks</button><button type="button" data-q="ebook">E-books</button></div>
     <div class="sugg"><span>Industries</span><button type="button" data-q="skincare">Skincare & beauty</button><button type="button" data-q="fashion">Fashion</button><button type="button" data-q="fragrance">Home fragrance</button><button type="button" data-q="housewares">Housewares</button><button type="button" data-q="health">Health</button><button type="button" data-q="education">Education</button><button type="button" data-q="real estate">Real estate</button><button type="button" data-q="chocolate">Food</button></div>
@@ -43,7 +45,6 @@
     <p class="dym" id="dym" hidden></p>
     <h2 id="count" aria-live="polite"></h2>
     <div class="grid" id="cards"></div>
-    <p class="soon" id="none" hidden></p>
     <div class="sugg rel" id="rel" hidden></div>
   </section>
   <section class="others">
@@ -91,7 +92,10 @@
     }).join('');
     cards.querySelectorAll('.c').forEach(function(c){ c.classList.add('in'); });
     none.hidden = n > 0;
-    if (!n) none.innerHTML = 'No cases with “' + esc2(raw) + '” yet. Try a deliverable, an industry or a tool above, or <a href="#contact">send me the brief</a>: if it\'s design for a consumer brand, I probably do it.';
+    if (!n) none.innerHTML = '<h3>Didn’t find what you were <span class="serif">looking for?</span></h3>' +
+      '<p>Not all my work is on this site. Get in touch and I’ll be happy to share more with you.</p>' +
+      '<div class="ectas"><a class="ebtn dark" href="mailto:marianaschneiderlopes@gmail.com?subject=' + encodeURIComponent('More work: ' + raw) + '">Send me an email</a>' +
+      '<a class="ebtn" href="https://wa.me/5554996005601?text=' + encodeURIComponent('Hi Mariana! I was looking for ' + raw + ' work in your portfolio.') + '">Chat on WhatsApp</a></div>';
     /* related searches: what these results also have */
     var related = n ? searchRelated(r) : [];
     rel.hidden = !related.length;
