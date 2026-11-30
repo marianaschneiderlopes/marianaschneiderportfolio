@@ -396,6 +396,9 @@ footer h2 a:hover .serif{color:var(--acc)}
 .door:hover em i{background:var(--ink);color:#fff}
 @media (max-width:980px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.door{min-height:0}.door b{font-size:18px}}
+/* home: four highlights side by side on wide screens */
+@media (min-width:1200px){#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 22px}}
+@media (min-width:700px) and (max-width:1199px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}}
 </style>
 <script>
   (function(id){ if(!id) return;
@@ -443,7 +446,7 @@ footer h2 a:hover .serif{color:var(--acc)}
 
 
 <section id="work" style="padding-top:72px"><div class="w">
-  <div class="sh rv"><h2>Selected <span class="serif">work.</span></h2><p>Three projects to start with. Every case opens on its own page, with the brief, what I did and the result up top.</p></div>
+  <div class="sh rv"><h2>Selected <span class="serif">work.</span></h2><p>Four projects to start with. Every case opens on its own page, with the brief, what I did and the result up top.</p></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
@@ -475,7 +478,7 @@ footer h2 a:hover .serif{color:var(--acc)}
     </div>
   </div>
   <div class="rv">
-    <p>I'm a Senior Graphic Designer who grew up inside marketing teams. I've built a marketing department from scratch for a cosmetics and home-fragrance brand, designed for fashion retailers and housewares manufacturers, and today run my own creative studio serving brands on tight timelines.</p>
+    <p>I'm a Senior Graphic Designer who grew up inside marketing teams. I've built a marketing department from scratch for a cosmetics and home-fragrance brand, designed for fashion retailers and housewares manufacturers, and today work as a freelance designer for brands on tight timelines.</p>
     <p>Because I know the marketing side, I can work straight from a brief and suggest ideas along the way. I'm used to tight deadlines and high volume, and I'm happy to do a paid test task.</p>
     <div class="chips">
       <div class="l">Skills</div>
@@ -509,7 +512,7 @@ footer h2 a:hover .serif{color:var(--acc)}
 (function(){var set='<div class="set">'+REEL.map(function(r){var c=findWork(r[1]);
  return '<a href="/cases/'+c.id+'"><img src="/img/reel/'+r[0]+'.jpg" width="'+r[2]+'" height="'+r[3]+'" alt="'+c.title.replace(/"/g,'')+'" fetchpriority="low" decoding="async"><em>'+c.title+'</em></a>'}).join('')+'</div>';
  document.getElementById('reelT').innerHTML=set+set.replace('<div class="set">','<div class="set" aria-hidden="true">').replace(/<a /g,'<a tabindex="-1" ')})();
-// selected work: 3 cases
+// selected work: 4 cases
 var grid=document.getElementById('grid');
 grid.innerHTML=FEATURED.map(function(id,i){var c=findWork(id);
  return '<a class="c rv" href="/cases/'+c.id+'"><div class="cov"><img loading="lazy" src="'+c.cover+'" alt="'+c.title.replace(/"/g,'')+'"></div>'+

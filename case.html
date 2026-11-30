@@ -61,7 +61,7 @@
     '<p class="crumb"><a href="/' + from + '">' + SERVICES[from].name + '</a></p>' +
     '<h1 class="ph1">' + w.title + '</h1>' +
     '<p class="lead">' + w.context + '</p>' +
-    '<div class="chips"><span class="kind">' + w.client + ' · ' + (w.kind === 'concept' ? 'Independent concept' : 'Client work') + '</span>' +
+    '<div class="chips"><span class="kind">' + w.client + ' · ' + (w.kind === 'concept' ? 'Independent concept' : w.kind === 'mixed' ? 'Client work + self-initiated extension' : 'Client work') + '</span>' +
       (w.chips ? w.chips.map(function(c){ return c[1] ? '<a href="/' + c[1] + '">' + c[0] + '</a>' : '<span>' + c[0] + '</span>'; }).join('')
         : w.svc.map(function(s){ return '<a href="/' + s + '">' + SERVICES[s].short + '</a>'; }).join('')) +
       (w.pt ? '<span>Copy in Portuguese</span>' : '') +
