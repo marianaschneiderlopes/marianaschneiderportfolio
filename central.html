@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#F6F3EE;--card:#fff;--line:#E6DFD3;--ink:#1E1D1C;--gray:#77726B;--soft:#A8A29A;--live:#2E9E5B;--warn:#C9822B;--accent:#1E1D1C;--disp:'Italiana',Georgia,serif;--sans:'Outfit',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -38,6 +39,8 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
 .visit{padding:16px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:110px 1fr auto;gap:14px;cursor:pointer;transition:background .2s}
 .visit:hover{background:#FBF9F6}
 .visit.new{animation:flash 2.5s ease}
+.visit.foco{animation:foco 2.6s ease}
+@keyframes foco{0%,45%{background:#FCEFD9}100%{background:transparent}}
 @keyframes flash{0%{background:#EAF6EE}100%{background:transparent}}
 .when{font-size:13px;color:var(--gray)}
 .when b{display:block;color:var(--ink);font-weight:500;font-size:15px}
@@ -63,16 +66,54 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
 .side .row:last-child{border-bottom:0}
 .side .row span:last-child{color:var(--gray)}
 .empty{padding:40px 18px;text-align:center;color:var(--gray)}
+.mapa{margin-bottom:18px}
+.mapa h2 .leg{display:flex;gap:14px;align-items:center;font-weight:300;color:var(--gray);font-size:12px;flex-wrap:wrap;justify-content:flex-end}
+.mapa h2 .leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+#map{height:420px;background:#EDE8DF;z-index:0}
+#mapmsg{padding:8px 18px;font-size:12px;color:var(--gray);border-top:1px solid var(--line);min-height:34px}
+.leaflet-container{font:inherit}
+.leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.18)}
+.leaflet-popup-content{margin:14px 16px;font-size:13px;line-height:1.45;color:var(--ink);min-width:230px;max-width:300px}
+.pp h3{font-weight:500;font-size:15px;margin-bottom:2px}
+.pp .n{color:var(--gray);font-size:12px;margin-bottom:8px}
+.pp .lst{max-height:210px;overflow:auto;margin-right:-6px;padding-right:6px}
+.pp .v{border-top:1px solid var(--line);padding:9px 0 8px}
+.pp .v b{font-weight:500}
+.pp .v .m{color:var(--gray);font-size:12px}
+.pp .v ul{margin:5px 0 0 15px;color:#4d4943;font-size:12px}
+.pp .v a{display:inline-block;margin-top:6px;font-size:12px;color:var(--ink);text-decoration:underline;cursor:pointer}
+.site{padding:13px 18px;border-bottom:1px solid var(--line)}
+.site:last-of-type{border-bottom:0}
+.site .nm{font-weight:500;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.site .nm small{font-weight:300;color:var(--gray);font-size:12px}
+.site .url{font-size:12px;color:var(--gray);word-break:break-all;margin:1px 0 9px}
+.site .bts{display:flex;gap:6px;flex-wrap:wrap}
+.mini{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink);text-decoration:none;white-space:nowrap}
+.mini:hover{border-color:var(--ink)}
+.mini.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gera{padding:13px 18px;border-top:1px solid var(--line);background:#FBF9F6}
+.gera label{display:block;font-size:12px;color:var(--gray);margin-bottom:6px}
+.gera .ln{display:flex;gap:6px}
+.gera input,.gera select{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:#fff;min-width:0}
+.gera input{width:74px}.gera select{flex:1}
+.gera .out{font-size:12px;color:#4d4943;word-break:break-all;margin-top:8px;min-height:18px}
+.side .row.ed{align-items:center;gap:8px}
+.side .row .ap{color:var(--gray);font-size:12px;display:block}
+.side .row .pen{border:0;background:none;cursor:pointer;color:var(--soft);font-size:13px;padding:0 4px}
+.side .row .pen:hover{color:var(--ink)}
+.filters .chk input{flex:none;min-width:0;padding:0;margin:0}
+.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray);white-space:nowrap;cursor:pointer}
+.tag.rv{background:#EDE7F6;color:#4B3A80}
 .login{max-width:380px;margin:16vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px;text-align:center}
 .login h1{margin-bottom:6px}
 .login input{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:20px 0 12px}
 .login button{width:100%;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:12px;font:inherit;cursor:pointer}
 .err{color:#b33;font-size:13px;margin-top:10px;min-height:18px}
-.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .45s cubic-bezier(.34,1.56,.64,1);max-width:340px;font-size:14px;z-index:9}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px rgba(0,0,0,.25);transform:translateY(calc(100% + 60px));transition:transform .45s cubic-bezier(.34,1.56,.64,1);max-width:340px;font-size:14px;z-index:9}
 .toast.on{transform:none}
 .toast b{display:block;font-weight:500;margin-bottom:2px}
 @media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
-@media (max-width:600px){.w{padding:18px 14px 60px}h1{font-size:36px}.visit{grid-template-columns:1fr;gap:6px}.right{text-align:left}.bar{margin-left:0}}
+@media (max-width:600px){#map{height:280px}.mapa h2{flex-direction:column;align-items:flex-start}.mapa h2 .leg{justify-content:flex-start}.w{padding:18px 14px 60px}h1{font-size:36px}.visit{grid-template-columns:1fr;gap:6px}.right{text-align:left}.bar{margin-left:0}}
 </style>
 </head>
 <body>
@@ -103,6 +144,12 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
     <div class="kpi"><b id="k-wa">0</b><span id="k-wa-l">cliques no WhatsApp</span></div>
   </div>
 
+  <div class="panel mapa">
+    <h2>Onde estão os visitantes <span class="leg"><span><i style="background:#2E9E5B"></i>vendo agora</span><span><i style="background:#B46F54"></i>hoje</span><span><i style="background:#1E1D1C"></i>antes</span><span>clique num ponto para ver o que a pessoa fez</span></span></h2>
+    <div id="map"></div>
+    <div id="mapmsg"></div>
+  </div>
+
   <div class="grid">
     <div class="panel">
       <h2>Visitas <small id="count"></small></h2>
@@ -110,11 +157,17 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
         <input id="q" placeholder="Buscar cidade, origem, ação…">
         <select id="fref"><option value="">Todas as origens</option></select>
         <select id="fper"><option value="">Todo o período</option><option value="1">Hoje</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select>
+        <label class="chk" title="Esconde as visitas feitas da sua cidade"><input type="checkbox" id="fme"> ocultar as minhas (<span id="fme-c">Passo Fundo</span>)</label>
       </div>
       <div id="list"></div>
     </div>
     <div>
-      <div class="panel side" style="margin-bottom:18px"><h2>Por origem do link</h2><div id="s-ref"></div></div>
+      <div class="panel" style="margin-bottom:18px"><h2>Seus sites <small>abrir sem contar visita</small></h2><div id="s-sites"></div>
+        <div class="gera"><label>Criar link com código de origem</label>
+          <div class="ln"><select id="g-site"></select><input id="g-cod" placeholder="código" maxlength="20"><button class="mini dk" id="g-copy">copiar</button></div>
+          <div class="out" id="g-out"></div></div>
+      </div>
+      <div class="panel side" style="margin-bottom:18px"><h2>Por origem do link <small>✎ dá um nome ao código</small></h2><div id="s-ref"></div></div>
       <div class="panel side" style="margin-bottom:18px"><h2>Por cidade</h2><div id="s-city"></div></div>
       <div class="panel side"><h2>O que mais fizeram</h2><div id="s-act"></div></div>
     </div>
@@ -123,12 +176,13 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
 
 <div class="toast" id="toast"></div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
   var senha=''; try{senha=localStorage.getItem('central-senha')||''}catch(e){}
-  var conhecidas={}, primeira=true, dados=[], abertos={};
+  var conhecidas={}, primeira=true, dados=[], brutos=[], abertos={};
   var site=(function(q){return q==='winona'||q==='zulay'?q:'portfolio'})(new URLSearchParams(location.search).get('site'));
-  var SITE_INFO={portfolio:{h:'Central do portfólio',sub:'marianaschneiderportfolio.vercel.app',kpi:'cliques no WhatsApp',re:/WhatsApp/},winona:{h:'Central · Estudo Winona',sub:'estudo do e-mail da Winona',kpi:'cliques em e-mail, LinkedIn ou portfólio',re:/Clicou:/},zulay:{h:'Central · Estudo Zulay',sub:'estudo de listing da Zulay Kitchen',kpi:'deram play no vídeo',re:/Video: deu play/}};
+  var SITE_INFO={portfolio:{nome:'Portfólio',url:'https://marianaschneiderportfolio.vercel.app/',h:'Central do portfólio',sub:'marianaschneiderportfolio.vercel.app',kpi:'cliques no WhatsApp',re:/WhatsApp/},winona:{nome:'Estudo Winona',url:'https://winona-email-study.vercel.app/',h:'Central · Estudo Winona',sub:'estudo do e-mail da Winona',kpi:'cliques em e-mail, LinkedIn ou portfólio',re:/Clicou:/},zulay:{nome:'Estudo Zulay',url:'https://listing-study-zk.vercel.app/',h:'Central · Estudo Zulay',sub:'estudo de listing da Zulay Kitchen',kpi:'deram play no vídeo',re:/Video: deu play/}};
   var $=function(id){return document.getElementById(id)};
   var paises={BR:'Brasil',US:'EUA',PT:'Portugal',AR:'Argentina',UY:'Uruguai',PY:'Paraguai',CL:'Chile',ES:'Espanha',IT:'Itália',DE:'Alemanha',FR:'França',GB:'Reino Unido',CA:'Canadá',MX:'México',IE:'Irlanda',NL:'Holanda'};
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -140,6 +194,129 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
   function atras(ms){var s=Math.round(ms/1000);if(s<60)return 'agora';var m=Math.round(s/60);if(m<60)return 'há '+m+' min';var h=Math.round(m/60);if(h<24)return 'há '+h+' h';return 'há '+Math.round(h/24)+' d'}
   function local(v){var p=paises[v.pais]||v.pais||'';return [v.cidade,v.estado,p].filter(Boolean).join(', ')||'Local não identificado'}
   function aoVivo(v,agora){return !v.saiu && (agora-v.ultimo)<35000}
+  function guarda(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function le(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+
+  // apelidos dos códigos de origem (ficam salvos neste navegador)
+  var apelidos=le('central-apelidos',{});
+  function nomeRef(r){r=r||'link direto';return apelidos[r]?r+' · '+apelidos[r]:r}
+  // minhas visitas: cidade que deve sumir quando a caixinha está marcada
+  var minhaCidade=le('central-minha-cidade','Passo Fundo'), ocultar=le('central-ocultar',false);
+  function ehMinha(v){return ocultar&&minhaCidade&&(v.cidade||'').toLowerCase()===minhaCidade.toLowerCase()}
+  // etiquetas de uma visita (usadas na lista e no mapa)
+  function etiquetas(v){
+    var ac=v.acoes||'', t=[], fx=ac.match(/Video: fechou aos (\d+)s/);
+    if(/popup/i.test(ac)) t.push(['hot','viu o recado Via Aroma']);
+    if(/WhatsApp/.test(ac)) t.push(['wa','clicou no WhatsApp']);
+    if(/Currículo/.test(v.secoes||'')) t.push(['','chegou ao currículo']);
+    if(/Clicou: Email me/.test(ac)) t.push(['wa','clicou em Email me']);
+    if(/Clicou: LinkedIn/.test(ac)) t.push(['wa','abriu o LinkedIn']);
+    if(/Viu mobile|Rolou dentro do celular/.test(ac)) t.push(['','viu a versão mobile']);
+    if(/About me/.test(v.secoes||'')) t.push(['','chegou ao About me']);
+    if(/Video: viu ate o fim/.test(ac)) t.push(['wa','▶ viu o vídeo até o fim']);
+    else if(/Video: deu play/.test(ac)) t.push(['wa','▶ deu play no vídeo'+(fx?' (fechou aos '+fx[1]+'s)':'')]);
+    else if(/Video: depois|Video: clicou fora/.test(ac)) t.push(['hot','vídeo: clicou em Later']);
+    else if(/Video: apareceu/.test(ac)) t.push(['','vídeo: não respondeu']);
+    if(/Clicou: Portfolio/.test(ac)) t.push(['wa','abriu o portfólio']);
+    return t }
+  // mesma pessoa voltando: mesma cidade, aparelho, navegador e tela
+  function chaveP(v){return [v.cidade,v.pais,v.aparelho,v.navegador,v.tela].join('|')}
+  var ordemVolta={};
+  function contaVoltas(){ordemVolta={};var c={};dados.slice().sort(function(a,b){return a.inicio-b.inicio}).forEach(function(v){if(!v.cidade||!v.tela)return;var k=chaveP(v);c[k]=(c[k]||0)+1;ordemVolta[v.id]=c[k]})}
+
+  // ---------- mapa
+  var mexeu=false, nPts=-1, ajustando=false;
+  var mapa=null, camada=null, assinatura='', siteNoMapa='', geo=le('central-geo',{}), fila=[], buscando=false, cidadeAberta='';
+  var nomesEN={BR:'Brazil',US:'United States',GB:'United Kingdom',PT:'Portugal',AR:'Argentina',UY:'Uruguay',PY:'Paraguay',CL:'Chile',ES:'Spain',IT:'Italy',DE:'Germany',FR:'France',CA:'Canada',MX:'Mexico',IE:'Ireland',NL:'Netherlands',AU:'Australia',PH:'Philippines',IN:'India',CO:'Colombia',PE:'Peru'};
+  function chaveC(v){return [v.cidade||'',v.estado||'',v.pais||''].join('|')}
+  function iniciaMapa(){
+    if(mapa||!window.L||!$('map'))return;
+    mapa=L.map('map',{scrollWheelZoom:false,worldCopyJump:true,minZoom:1,attributionControl:true}).setView([8,-35],2);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:12,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(mapa);
+    camada=L.layerGroup().addTo(mapa);
+    mapa.on('click',function(){mapa.scrollWheelZoom.enable()});
+    mapa.on('dragstart zoomstart',function(){if(!ajustando)mexeu=true});
+    mapa.on('popupclose',function(){cidadeAberta=''});
+  }
+  function geocodifica(){
+    if(buscando||!fila.length)return; buscando=true; var it=fila.shift();
+    var p=it.k.split('|'), pais=(p[2]||'').toLowerCase();
+    function tenta(q,depois){
+      fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=pt-BR'+(pais?'&countrycodes='+pais:'')+'&q='+encodeURIComponent(q))
+        .then(function(r){return r.json()}).then(function(j){ if(j&&j[0]){geo[it.k]=[+j[0].lat,+j[0].lon];fim()} else depois() }).catch(function(){depois()}) }
+    function fim(){ if(!geo[it.k]) geo[it.k]=0; guarda('central-geo',geo); assinatura=''; desenhar(Date.now()); setTimeout(function(){buscando=false;geocodifica()},1200) }
+    tenta([p[0],p[1],nomesEN[p[2]]||p[2]].filter(Boolean).join(', '),function(){ setTimeout(function(){ tenta([p[0],nomesEN[p[2]]||p[2]].filter(Boolean).join(', '),fim) },1200) });
+  }
+  function popupCidade(g,agora){
+    var h='<div class="pp"><h3>'+esc(local(g.vs[0]))+'</h3><div class="n">'+g.vs.length+(g.vs.length>1?' visitas':' visita')+'</div><div class="lst">';
+    g.vs.slice(0,12).forEach(function(v){
+      var ac=(v.acoes||'').split(' | ').filter(Boolean), et=etiquetas(v).map(function(t){return t[1]});
+      h+='<div class="v"><b>'+dia(v.inicio)+' · '+hora(v.inicio)+'</b>'+(aoVivo(v,agora)?' <span class="livebadge"><i></i>vendo agora</span>':'')+
+        '<div class="m">'+esc(nomeRef(v.ref))+' · '+esc(v.aparelho||'')+' · '+tempo(v.tempo||0)+' · rolou '+(v.scroll||0)+'%</div>'+
+        (v.secoes?'<div class="m">Viu: '+esc(v.secoes)+'</div>':'')+
+        ((et.length||ac.length)?'<ul>'+et.map(function(t){return '<li><b>'+esc(t)+'</b></li>'}).join('')+ac.slice(-6).map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>':'<div class="m">nenhum clique registrado</div>')+
+        '<a data-ir="'+esc(v.id)+'">ver na lista ↓</a></div>' });
+    if(g.vs.length>12) h+='<div class="v m">e mais '+(g.vs.length-12)+' na lista abaixo</div>';
+    return h+'</div></div>' }
+  function desenhaMapa(lista,agora){
+    iniciaMapa(); if(!mapa){ $('mapmsg').textContent='O mapa não carregou (sem conexão com o servidor de mapas). O resto da central funciona normalmente.'; return }
+    var hoje=new Date().toDateString(), grupos={}, semLocal=0, faltam=0;
+    lista.forEach(function(v){ if(!v.cidade){semLocal++;return} var k=chaveC(v); (grupos[k]=grupos[k]||{k:k,vs:[]}).vs.push(v) });
+    var sig=site+'#'+lista.map(function(v){return v.id+':'+(v.tempo||0)+':'+(v.acoes||'').length+':'+(aoVivo(v,agora)?1:0)}).join(',')+'#'+Object.keys(geo).length+JSON.stringify(apelidos);
+    var pts=[];
+    Object.keys(grupos).forEach(function(k){ var g=grupos[k], v0=g.vs[0], ll=null;
+      for(var i=0;i<g.vs.length;i++){ if(typeof g.vs[i].lat==='number'&&typeof g.vs[i].lon==='number'){ll=[g.vs[i].lat,g.vs[i].lon];break} }
+      if(!ll){ if(geo[k]) ll=geo[k]; else if(geo[k]===0) {semLocal+=g.vs.length;return} else { faltam++; if(!fila.some(function(f){return f.k===k})) fila.push({k:k}); return } }
+      g.ll=ll; pts.push(g) });
+    geocodifica();
+    $('mapmsg').textContent=(pts.length?pts.length+(pts.length>1?' cidades no mapa':' cidade no mapa'):'Nenhum ponto para mostrar ainda')+(faltam?' · localizando mais '+faltam+'…':'')+(semLocal?' · '+semLocal+' sem cidade identificada':'')+'. A posição é a da cidade, não o endereço da pessoa.';
+    if(sig===assinatura) return; assinatura=sig;
+    var reabrir=cidadeAberta; camada.clearLayers();
+    pts.forEach(function(g){
+      var vivo=g.vs.some(function(v){return aoVivo(v,agora)}), deHoje=g.vs.some(function(v){return new Date(v.inicio).toDateString()==hoje});
+      var cor=vivo?'#2E9E5B':deHoje?'#B46F54':'#1E1D1C';
+      var m=L.circleMarker(g.ll,{radius:Math.min(18,7+Math.sqrt(g.vs.length)*2.4),color:'#fff',weight:2,fillColor:cor,fillOpacity:.92}).addTo(camada);
+      m.bindTooltip(esc(local(g.vs[0]))+' · '+g.vs.length,{direction:'top',offset:[0,-6]});
+      m.bindPopup(function(){return popupCidade(g,Date.now())},{maxWidth:320,autoPanPadding:[30,30]});
+      m.on('popupopen',function(){cidadeAberta=g.k});
+      if(reabrir===g.k) setTimeout(function(){m.openPopup()},0);
+    });
+    if(siteNoMapa!==site){ siteNoMapa=site; mexeu=false; nPts=-1 }
+    if(!mexeu&&!reabrir&&pts.length&&pts.length!==nPts){ nPts=pts.length; ajustando=true;
+      if(pts.length===1) mapa.setView(pts[0].ll,4,{animate:false}); else mapa.fitBounds(L.latLngBounds(pts.map(function(g){return g.ll})).pad(.3),{maxZoom:5,animate:false});
+      ajustando=false }
+    setTimeout(function(){mapa.invalidateSize()},60);
+  }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('[data-ir]'); if(!a) return;
+    var id=a.getAttribute('data-ir'); if(mapa) mapa.closePopup(); abertos[id]=true; desenhar(Date.now());
+    var el=document.querySelector('.visit[data-id="'+id+'"]');
+    if(el){ el.classList.add('open','foco'); el.scrollIntoView({behavior:'smooth',block:'center'}) }
+    else { $('q').value=''; $('fref').value=''; $('fper').value=''; desenhar(Date.now()); el=document.querySelector('.visit[data-id="'+id+'"]'); if(el){el.classList.add('open','foco');el.scrollIntoView({behavior:'smooth',block:'center'})} } });
+
+  // ---------- seus sites + gerador de link
+  function desenhaSites(){
+    $('s-sites').innerHTML=Object.keys(SITE_INFO).map(function(s){var i=SITE_INFO[s];
+      return '<div class="site"><div class="nm">'+esc(i.nome)+(s===site?' <small>aba aberta</small>':'')+'</div><div class="url">'+esc(i.url.replace('https://','').replace(/\/$/,''))+'</div>'+
+        '<div class="bts"><a class="mini dk" target="_blank" rel="noopener" href="'+esc(i.url)+'?eu=1">abrir site ↗</a>'+
+        (s!==site?'<button class="mini" data-aba="'+s+'">ver visitas</button>':'')+
+        '<button class="mini" data-copia="'+esc(i.url)+'">copiar link</button></div></div>' }).join('');
+    if(!$('g-site').options.length) $('g-site').innerHTML=Object.keys(SITE_INFO).map(function(s){return '<option value="'+s+'">'+esc(SITE_INFO[s].nome)+'</option>'}).join('');
+  }
+  function copia(t,ok){ function feito(){aviso(ok||'Link copiado')}
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(feito,function(){prompt('Copie o link:',t)}); else prompt('Copie o link:',t) }
+  function aviso(msg){var t=$('toast'); t.innerHTML='<b>'+esc(msg)+'</b>'; t.classList.add('on'); clearTimeout(aviso.t); aviso.t=setTimeout(function(){t.classList.remove('on')},2600)}
+  function linkGerado(){var c=$('g-cod').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,''); return c?SITE_INFO[$('g-site').value].url+'?ref='+c:''}
+  $('g-cod').addEventListener('input',function(){$('g-out').textContent=linkGerado()});
+  $('g-site').addEventListener('change',function(){$('g-out').textContent=linkGerado()});
+  $('g-copy').onclick=function(){var l=linkGerado(); if(!l){$('g-cod').focus();return} copia(l,'Link com código copiado')};
+  $('s-sites').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.aba) trocar(b.dataset.aba); else if(b.dataset.copia) copia(b.dataset.copia) });
+  $('s-ref').addEventListener('click',function(e){var b=e.target.closest('.pen'); if(!b) return; var r=b.dataset.ref;
+    var n=prompt('Quem recebeu o link com o código "'+r+'"?\n(deixe vazio para tirar o nome)',apelidos[r]||''); if(n===null) return;
+    n=n.trim().slice(0,40); if(n) apelidos[r]=n; else delete apelidos[r]; guarda('central-apelidos',apelidos); desenhar(Date.now()) });
+  $('fme').checked=!!ocultar; $('fme-c').textContent=minhaCidade;
+  $('fme').addEventListener('change',function(){ocultar=$('fme').checked; guarda('central-ocultar',ocultar); assinatura=''; desenhar(Date.now())});
+  $('fme-c').addEventListener('click',function(e){e.preventDefault(); var n=prompt('Qual cidade aparece nas suas próprias visitas?',minhaCidade); if(n===null) return; minhaCidade=n.trim(); guarda('central-minha-cidade',minhaCidade); $('fme-c').textContent=minhaCidade||'defina a cidade'; desenhar(Date.now())});
 
   function login(){ $('app').style.display='none'; $('login').style.display='block'; $('pw').focus(); }
   $('f').onsubmit=function(e){e.preventDefault(); senha=$('pw').value; try{localStorage.setItem('central-senha',senha)}catch(e){} carregar(true)};
@@ -164,11 +341,12 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
       $('login').style.display='none'; $('app').style.display='block'; $('err').textContent='';
       $('dot').classList.remove('off'); $('upd').textContent='atualizado às '+new Date().toLocaleTimeString('pt-BR');
       var novas=[]; r.j.visitas.forEach(function(v){ if(!conhecidas[v.id]){ if(!primeira) novas.push(v); conhecidas[v.id]=1 } });
-      dados=r.j.visitas; desenhar(r.j.agora, novas); if(!primeira) novas.forEach(avisar); primeira=false;
+      brutos=r.j.visitas; desenhar(r.j.agora, novas); if(!primeira) novas.forEach(avisar); primeira=false;
     }).catch(function(){ $('dot').classList.add('off'); $('upd').textContent='sem conexão, tentando de novo…' });
   }
 
   function desenhar(agora, novas){
+    dados=brutos.filter(function(v){return !ehMinha(v)}); contaVoltas(); desenhaSites();
     var hoje=new Date().toDateString();
     var vivos=dados.filter(function(v){return aoVivo(v,agora)}).length;
     var dHoje=dados.filter(function(v){return new Date(v.inicio).toDateString()==hoje}).length;
@@ -178,26 +356,22 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
     document.title=(vivos?'('+vivos+' ao vivo) ':'')+(site==='winona'?'Central · Winona':site==='zulay'?'Central · Zulay':'Central · Portfólio');
 
     var refs={}; dados.forEach(function(v){refs[v.ref||'link direto']=1});
-    var sel=$('fref'), atual=sel.value; sel.innerHTML='<option value="">Todas as origens</option>'+Object.keys(refs).sort().map(function(r){return '<option'+(r==atual?' selected':'')+'>'+esc(r)+'</option>'}).join('');
+    var sel=$('fref'), atual=sel.value; sel.innerHTML='<option value="">Todas as origens</option>'+Object.keys(refs).sort().map(function(r){return '<option value="'+esc(r)+'"'+(r==atual?' selected':'')+'>'+esc(nomeRef(r))+'</option>'}).join('');
 
     var q=$('q').value.toLowerCase(), fr=sel.value, fp=+$('fper').value;
     var lista=dados.filter(function(v){
       if(fr && (v.ref||'link direto')!=fr) return false;
       if(fp && (agora-v.inicio)>fp*864e5 && !(fp==1 && new Date(v.inicio).toDateString()==hoje)) return false;
       if(fp==1 && new Date(v.inicio).toDateString()!=hoje) return false;
-      if(q && JSON.stringify(v).toLowerCase().indexOf(q)<0) return false; return true });
-    $('count').textContent=lista.length+' de '+dados.length;
+      if(q && (JSON.stringify(v)+' '+(apelidos[v.ref]||'')).toLowerCase().indexOf(q)<0) return false; return true });
+    $('count').textContent=lista.length+' de '+dados.length+(brutos.length>dados.length?' · '+(brutos.length-dados.length)+' suas ocultas':'');
+    desenhaMapa(lista,agora);
     var novIds={}; (novas||[]).forEach(function(v){novIds[v.id]=1});
     $('list').innerHTML=lista.length?lista.map(function(v){
       var live=aoVivo(v,agora), acoes=(v.acoes||'').split(' | ').filter(Boolean);
-      var tags='<span class="tag ref">'+esc(v.ref||'link direto')+'</span>';
-      if(/popup/i.test(v.acoes||'')) tags+='<span class="tag hot">viu o recado Via Aroma</span>';
-      if(/WhatsApp/.test(v.acoes||'')) tags+='<span class="tag wa">clicou no WhatsApp</span>';
-      if(/Currículo/.test(v.secoes||'')) tags+='<span class="tag">chegou ao currículo</span>';
-      if(/Clicou: Email me/.test(v.acoes||'')) tags+='<span class="tag wa">clicou em Email me</span>';
-      if(/Clicou: LinkedIn/.test(v.acoes||'')) tags+='<span class="tag wa">abriu o LinkedIn</span>';
-      if(/Viu mobile|Rolou dentro do celular/.test(v.acoes||'')) tags+='<span class="tag">viu a versão mobile</span>';
-      if(/About me/.test(v.secoes||'')) tags+='<span class="tag">chegou ao About me</span>';
+      var tags='<span class="tag ref">'+esc(nomeRef(v.ref))+'</span>';
+      if(ordemVolta[v.id]>1) tags+='<span class="tag rv" title="Mesma cidade, aparelho, navegador e tela de uma visita anterior">voltou · '+ordemVolta[v.id]+'ª visita</span>';
+      etiquetas(v).forEach(function(t){tags+='<span class="tag'+(t[0]?' '+t[0]:'')+'">'+esc(t[1])+'</span>'});
       return '<div class="visit'+(abertos[v.id]?' open':'')+(novIds[v.id]?' new':'')+'" data-id="'+esc(v.id)+'">'+
         '<div class="when"><b>'+hora(v.inicio)+'</b>'+dia(v.inicio)+'</div>'+
         '<div class="who"><div class="loc">'+esc(local(v))+'</div>'+
@@ -211,12 +385,12 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
         '<div class="tl"><b>Cliques e ações:</b>'+(acoes.length?acoes.map(function(a){return '<div>'+esc(a)+'</div>'}).join(''):'<div>nenhum clique registrado</div>')+'</div></div>'+
       '</div>' }).join(''):'<div class="empty">Nenhuma visita ainda. Assim que alguém abrir o link, ela aparece aqui.</div>';
 
-    function ranking(el,map){var arr=Object.keys(map).map(function(k){return [k,map[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,8);
-      $(el).innerHTML=arr.length?arr.map(function(x){return '<div class="row"><span>'+esc(x[0])+'</span><span>'+x[1]+'</span></div>'}).join(''):'<div class="empty" style="padding:18px">–</div>'}
+    function ranking(el,map,ed){var arr=Object.keys(map).map(function(k){return [k,map[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,ed?12:8);
+      $(el).innerHTML=arr.length?arr.map(function(x){return ed?'<div class="row ed"><span style="flex:1;min-width:0">'+esc(x[0])+(apelidos[x[0]]?'<span class="ap">'+esc(apelidos[x[0]])+'</span>':'')+'</span><button class="pen" data-ref="'+esc(x[0])+'" title="Dar um nome a este código">✎</button><span>'+x[1]+'</span></div>':'<div class="row"><span>'+esc(x[0])+'</span><span>'+x[1]+'</span></div>'}).join(''):'<div class="empty" style="padding:18px">–</div>'}
     var r1={},r2={},r3={};
     dados.forEach(function(v){ r1[v.ref||'link direto']=(r1[v.ref||'link direto']||0)+1; var c=v.cidade||'Não identificada'; r2[c]=(r2[c]||0)+1;
       (v.acoes||'').split(' | ').filter(Boolean).forEach(function(a){ a=a.replace(/ \(\d+s\)$/,'').replace(/^Ampliou: .*/,'Ampliou imagem'); r3[a]=(r3[a]||0)+1 }) });
-    ranking('s-ref',r1); ranking('s-city',r2); ranking('s-act',r3);
+    ranking('s-ref',r1,true); ranking('s-city',r2); ranking('s-act',r3);
   }
 
   $('list').addEventListener('click',function(e){var v=e.target.closest('.visit'); if(!v) return; var id=v.dataset.id; abertos[id]=!abertos[id]; v.classList.toggle('open')});
@@ -225,13 +399,13 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
   // avisos de nova visita
   var ctx; function bip(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.2,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);o.start();o.stop(ctx.currentTime+.5)}catch(e){}}
   function avisar(v){
-    var t=$('toast'); t.innerHTML='<b>👀 Nova visita · '+esc(v.ref||'link direto')+'</b>'+esc(local(v))+' · '+esc(v.aparelho||''); t.classList.add('on'); setTimeout(function(){t.classList.remove('on')},7000); bip();
+    var t=$('toast'); t.innerHTML='<b>👀 Nova visita · '+esc(nomeRef(v.ref))+'</b>'+esc(local(v))+' · '+esc(v.aparelho||''); t.classList.add('on'); setTimeout(function(){t.classList.remove('on')},7000); bip();
     try{ if('Notification' in window && Notification.permission=='granted') new Notification(site==='winona'?'Nova visita no estudo Winona':site==='zulay'?'Nova visita no estudo Zulay':'Nova visita no portfólio',{body:(v.ref||'link direto')+' · '+local(v)}) }catch(e){}
   }
   $('notif').onclick=function(){ bip(); if('Notification' in window) Notification.requestPermission().then(function(p){ $('notif').textContent=p=='granted'?'🔔 Avisos ativos':'🔕 Avisos bloqueados' }) };
   if('Notification' in window && Notification.permission=='granted') $('notif').textContent='🔔 Avisos ativos';
 
-  function trocar(s){site=s;conhecidas={};primeira=true;dados=[];abertos={};$('fref').value='';
+  function trocar(s){site=s;conhecidas={};primeira=true;dados=[];brutos=[];abertos={};assinatura='';cidadeAberta='';if(mapa)mapa.closePopup();$('fref').value='';
     var i=SITE_INFO[s];$('titulo').textContent=i.h;$('subsite').textContent=i.sub;$('k-wa-l').textContent=i.kpi;
     document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.site===s)});
     try{history.replaceState(null,'',s==='portfolio'?location.pathname:'?site='+s)}catch(e){}
