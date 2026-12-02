@@ -1,6 +1,6 @@
 const { pipeline } = require('./_db');
 // Prefixo: separa as visitas deste site das do portfólio antigo, mesmo usando o mesmo banco.
-const SITES = { portfolio: 'novo:', winona: 'winona:' };
+const SITES = { portfolio: 'novo:', winona: 'winona:', zulay: 'zulay:' };
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
