@@ -72,6 +72,7 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
 #map{height:420px;background:#EDE8DF;z-index:0}
 #mapmsg{padding:8px 18px;font-size:12px;color:var(--gray);border-top:1px solid var(--line);min-height:34px}
 .leaflet-container{font:inherit}
+.leaflet-tile-pane{filter:grayscale(1) sepia(.18) brightness(1.04) contrast(.9)}
 .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.18)}
 .leaflet-popup-content{margin:14px 16px;font-size:13px;line-height:1.45;color:var(--ink);min-width:230px;max-width:300px}
 .pp h3{font-weight:500;font-size:15px;margin-bottom:2px}
@@ -232,7 +233,7 @@ h1{font-family:var(--disp);font-weight:400;font-size:46px;line-height:1}
   function iniciaMapa(){
     if(mapa||!window.L||!$('map'))return;
     mapa=L.map('map',{scrollWheelZoom:false,worldCopyJump:true,minZoom:1,attributionControl:true}).setView([8,-35],2);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:12,subdomains:'abcd',attribution:'© OpenStreetMap · © CARTO'}).addTo(mapa);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mapa);
     camada=L.layerGroup().addTo(mapa);
     mapa.on('click',function(){mapa.scrollWheelZoom.enable()});
     mapa.on('dragstart zoomstart',function(){if(!ajustando)mexeu=true});
